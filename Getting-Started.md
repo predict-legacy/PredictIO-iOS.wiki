@@ -41,7 +41,7 @@ From now on, be sure to always open the generated Xcode workspace (.xcworkspace)
 
 If lib files are not listed, drag and drop the them from your Project Navigator to the Link Binary With Libraries phase
 
-# Integration Steps
+# Frameworks Integration
 Add CoreMotion, CoreLocation, CoreTelephony, AdSupport, AVFoundation, CoreBluetooth, SystemConfiguration and ExternalAccessory frameworks libraries to your Link Binary With Libraries Build Phase
 
 1. Select your Project in the Project Navigator
