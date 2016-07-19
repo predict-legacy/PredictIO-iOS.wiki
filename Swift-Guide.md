@@ -108,9 +108,9 @@ This method is invoked when predict.io detects that the user is about to depart
 /* 
  * This method is invoked when predict.io detects that the user is about to leave their location
  * @param departureLocation: Location from where the user will depart
- * @param transportMode: Mode of transport
+ * @param transportationMode: Mode of transport
  */ 
-func departingFromLocation(departureLocation: CLLocation, transportMode: TransportMode) 
+func departingFromLocation(departureLocation: CLLocation, transportationMode: TransportationMode) 
 ```
 ##### Departed location
 This method is invoked when predict.io detects that the user has just departed
@@ -120,9 +120,9 @@ This method is invoked when predict.io detects that the user has just departed
  * from their location and started a new trip
  * @param departureLocation: Location from where the user departed
  * @param departureTime: Start time of the trip
- * @param transportMode: Mode of transport
+ * @param transportationMode: Mode of transport
  */
-func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportMode: TransportMode) 
+func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportationMode: TransportationMode) 
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
@@ -146,9 +146,9 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param arrivalLocation: Location where the user arrived and ended the trip
  * @param departureTime: Start time of trip
  * @param arrivalTime: Stop time of trip
- * @param transportMode: Mode of transport
+ * @param transportationMode: Mode of transport
  */
-func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportMode: TransportMode) 
+func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportationMode: TransportationMode) 
 ```
 ##### Arrived at location
 This method is invoked when predict.io detects that the user has just arrived at destination.
@@ -159,9 +159,9 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param departureLocation: Location from where the user departed
  * @param departureTime: Start time of trip
  * @param arrivalTime: Stop time of trip
- * @param transportMode: Mode of transport
+ * @param transportationMode: Mode of transport
  */
-func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportMode: TransportMode) 
+func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportationMode: TransportationMode) 
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
