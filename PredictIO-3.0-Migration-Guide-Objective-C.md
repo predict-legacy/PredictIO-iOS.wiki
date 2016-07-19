@@ -84,7 +84,7 @@ We also changed the call back functions of SDK. We also detect the transport mod
 You should update it to:
 ```Objective-C
 - (void)departingFromLocation:(CLLocation *)departureLocation
-                transportMode:(TransportMode)transportMode;
+           transportationMode:(TransportationMode)transportationMode;
 ```
 
 ### Vacated Parking
@@ -96,7 +96,7 @@ You should update it to:
 ```Objective-C
 - (void)departedLocation:(CLLocation *)departureLocation
            departureTime:(NSDate *)departureTime
-           transportMode:(TransportMode)transportMode;
+      transportationMode:(TransportationMode)transportationMode;
 ```
 
 ### Vacated Parking Canceled
@@ -120,7 +120,7 @@ You should update it to:
                      arrivalLocation:(CLLocation *)arrivalLocation
                        departureTime:(NSDate *)departureTime
                          arrivalTime:(NSDate *)arrivalTime
-                       transportMode:(TransportMode)transportMode;
+                  transportationMode:(TransportationMode)transportationMode;
 ```
 
 
@@ -136,7 +136,7 @@ You should update it to:
         departureLocation:(CLLocation *)departureLocation
               arrivalTime:(NSDate *)arrivalTime
             departureTime:(NSDate *)departureTime
-            transportMode:(TransportMode)transportMode;
+       transportationMode:(TransportationMode)transportationMode;
 ```
 
 ### Searching Parking
