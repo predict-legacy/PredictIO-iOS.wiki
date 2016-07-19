@@ -8,5 +8,15 @@
 * Select the target you want to enable the SDK for
 * Select the Build Phases tab
 * Open the Link Binary With Libraries Phase
-
 If lib files are not listed, drag and drop the them from your Project Navigator to the Link Binary With Libraries phase
+
+### Frameworks Integration
+Add CoreMotion, CoreLocation, CoreTelephony, AdSupport, AVFoundation, CoreBluetooth, SystemConfiguration and ExternalAccessory frameworks libraries to your Link Binary With Libraries Build Phase
+
+1. Select your Project in the Project Navigator
+2. Select the target you want to enable the SDK for
+3. Select the Build Phases tab
+4. Open the Link Binary With Libraries Phase
+5. Click the + to add a new library
+6. Find CoreLocation in the list and add it
+Repeat Steps 5 and 6 again for CoreTelephony, CoreMotion, AdSupport, AVFoundation, CoreBluetooth, SystemConfiguration and ExternalAccessory Frameworks
