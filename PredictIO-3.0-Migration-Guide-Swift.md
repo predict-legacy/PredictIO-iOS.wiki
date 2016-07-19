@@ -68,7 +68,7 @@ func vacatingParking(location: CLLocation)
 ```
 You should update it to:
 ```Swift
-func departingFromLocation(departureLocation: CLLocation, transportMode: TransportMode)
+func departingFromLocation(departureLocation: CLLocation, transportationMode: TransportationMode)
 ```
 ### Vacated Parking
 ```Swift
@@ -76,7 +76,7 @@ func vacatedParking(location: CLLocation, startTime: NSDate)
 ```
 You should update it to:
 ```Swift
-func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportMode: TransportMode)
+func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportationMode: TransportationMode)
 ```
 ### Vacated Parking Canceled
 ```Swift
@@ -93,7 +93,7 @@ func vehicleParkedSuspected(location: CLLocation, startTime: NSDate, stopTime: N
 ```
 You should update it to:
 ```Swift
-func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportMode: TransportMode)
+func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportationMode: TransportationMode)
 ```
 
 ### Vehicle Parked
@@ -102,7 +102,7 @@ func vehicleParked(location: CLLocation, startTime: NSDate, stopTime: NSDate)
 ```
 You should update it to:
 ```Objective-C
-func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportMode: TransportMode)
+func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportationMode: TransportationMode)
 ```
 
 ### Searching Parking
