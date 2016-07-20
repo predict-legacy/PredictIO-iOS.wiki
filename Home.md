@@ -1,9 +1,11 @@
-This wiki contains additional development information and links to projects using PredictIO. For all code-related documentation, please refer to the bundled documentation in repository.
+This wiki contains additional development information. For complete reference to the API, please check out our API documentation and usage guides for your prefered language.
+* [Objective-C Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)
+* [Swift Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide).
 
-* Read the "[Getting Started](https://github.com/predict-io/PredictIO-iOS/wiki/Getting-Started)" guide,
+#### Migration Guide
+If you are upgrading from SDK v2.1.2 or lower. Please make sure that you update your integration code, so that it conforms 3.0 release. Checkout the appropriate guide for more details.
+* [Objective-C migration guide](https://github.com/predict-io/PredictIO-iOS/wiki/PredictIO-3.0-Migration-Guide-Objective-C)
+* [Swift migration guide](https://github.com/predict-io/PredictIO-iOS/wiki/PredictIO-3.0-Migration-Guide-Swift)
 
-* Look through the [FAQ](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs) for answers to the most commonly-asked questions about PredictIO.
-
-* Check out the [Objective-C migration guide](https://github.com/predict-io/PredictIO-iOS/wiki/PredictIO-3.0-Migration-Guide-Objective-C) if you want to update from old SDK using Objective-C.
-
-* Check out the [Swift migration guide](https://github.com/predict-io/PredictIO-iOS/wiki/PredictIO-3.0-Migration-Guide-Swift) if you want to update from old SDK using Swift.
+#### Frequently Asked Questions
+Look through the [FAQ](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs) for answers to the most commonly asked questions about PredictIO.
