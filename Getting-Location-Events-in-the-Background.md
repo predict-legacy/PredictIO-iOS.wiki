@@ -1,6 +1,4 @@
-You need to enable background location updates for your App in order to receive location updates even when application is in background, All you have to do is add "App registers for location updates" under the "Required background modes" you can either edit plist file in a text editor and add following code or can use Xcode to add required background modes.
-
-Additionally for iOS 8 you need two add two more keys to your info.plist file i.e NSLocationAlwaysUsageDescription and NSLocationWhenInUseUsageDescription, these keys will contain text that will be displayed when iOS display Locations services permission's alert.
+You need to enable background location updates for your App in order to receive location updates even when the application is in background. All you have to do is add "App registers for location updates" under the "Required background modes" you can either use Xcode to add required background modes or edit plist file in a text editor and add following code.
 
 ```
 <key>UIBackgroundModes</key>
