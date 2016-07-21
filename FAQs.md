@@ -17,7 +17,7 @@ Always do field tests, and choose your locations wisely:
 * Choose different times of the day, weather conditions and locations
 * Test most scenarios, from driving real slow to fast and traffic jams 
 * Test around the device’s power up time, especially for a device that was powered off for days and/or with no internet connectivity
-* Use different device settings, and different devices
+* Use different device settings and different devices
 
 ##  What can I do with this SDK?
 predict.io allows you to retrieve real-time updates on the mobility status of a user. You can run the API in iOS apps. No additional hardware is required.
