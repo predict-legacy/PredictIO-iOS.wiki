@@ -43,7 +43,7 @@ We have gone through several security audits with large corporates. We are confi
 ## How can I get my API key to work with the SDK?
 For security reasons, after confirming your email you will get a separate message with all the necessary information you need including your predict.io developer key.
 
-Please notice that your individual license key will be generated manually during our office hours (Mo – Fr from 9:00 am to 6:30 pm (GMT+2)).
+Please notice that your individual license key will be generated manually during our office hours (Monday – Friday from 9:00 am to 6:30 pm (GMT+2)).
 
 ## How do I test integration?
 To make sure that you have integrated correctly our SDK before going live please follow the instructions below to test your implementation before (and after) you submit the app to the stores. This is very important. 
@@ -72,4 +72,5 @@ Always do field tests, and choose your locations wisely:
 * If the method startWithCompletionHandler is returning error, double check that the API key is correctly entered and that the delegate is also set.
 * After adding the library and header files, the library and/or header search paths might need to be updated depending upon where in the directory structure, the files have been saved.
 * Make sure you have added NSLocationAlwaysUsageDescription key to your info.plist file.
+* Make sure you have enabled background location updates.
 * While testing, Location Services should be enabled in Settings and the app should also have ‘Always’ permission to allow location access all the time in back ground.
