@@ -201,10 +201,10 @@ This method is invoked when new location information is received from location s
  * These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from the userInfo property of NSNotification.
  */
-NSString *const PTDepartingNotification;
-NSString *const PTDepartedNotification;
-NSString *const PTDepartureCanceledNotification;
-NSString *const PTArrivalSuspectedNotification;
-NSString *const PTArrivedNotification;
-NSString *const PTSearchingParkingNotification;
+NSString *const PIODepartingNotification;
+NSString *const PIODepartedNotification;
+NSString *const PIODepartureCanceledNotification;
+NSString *const PIOArrivalSuspectedNotification;
+NSString *const PIOArrivedNotification;
+NSString *const PIOSearchingParkingNotification;
 ```
