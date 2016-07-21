@@ -171,7 +171,7 @@ This method is invoked when predict.io detects that the user is searching for a 
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
-func searchingInPerimeter(searchingLocation: CLLocation!) 
+func searchingInPerimeter(searchingLocation: CLLocation) 
 ```
 ##### Did update location
 This method is invoked when new location information is received from location services
@@ -190,10 +190,10 @@ func didUpdateLocation(location: CLLocation)
  * These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from the userInfo property of NSNotification.
  */
-NSString *const PTDepartingNotification;
-NSString *const PTDepartedNotification;
-NSString *const PTDepartureCanceledNotification;
-NSString *const PTArrivalSuspectedNotification;
-NSString *const PTArrivedNotification;
-NSString *const PTSearchingParkingNotification;
+NSString *const PIODepartingNotification;
+NSString *const PIODepartedNotification;
+NSString *const PIODepartureCanceledNotification;
+NSString *const PIOArrivalSuspectedNotification;
+NSString *const PIOArrivedNotification;
+NSString *const PIOSearchingParkingNotification;
 ```
