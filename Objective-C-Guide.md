@@ -1,29 +1,29 @@
 ### Setting up the SDK
 #### Overview
-* Instantiate PredictIO - Instantiate predict.io and setup the delegate.
-* Start PredictIO - Start getting call backs from predict.io. 
-* Stop PreditIO - Stop getting call backs from predict.io.
+* Instantiate Predict.io - Instantiate predict.io and setup the delegate.
+* Start Predict.io - Start getting call backs from predict.io. 
+* Stop Predict.io - Stop getting call backs from predict.io.
 * Kick Start GPS - Manually activate GPS for a short period of time.
-* PredictIO Status - This method shows whether predict.io is active or not.
+* Predict.io Status - This method shows whether predict.io is active or not.
 * Device Identifier - An alphanumeric string that uniquely identifies a device to predict.io.
 
 #### Details
-##### Instantiate PredictIO
-Here we instantiate PredictIO, set the API key and its delegate.
+##### Instantiate Predict.io
+Here we instantiate Predict.io, set the API key and its delegate.
 ```Objective-C
-// Implement PredictIODelegate in your AppDelegate and instantiate PredictIO Object
+// Implement PredictIODelegate in your AppDelegate and instantiate Predict.io Object
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
 ...
-    // The following code sample instantiate PredictIO SDK and sets the delegate method:
+    // The following code sample instantiate Predict.io SDK and sets the delegate method:
     PredictIO *predictIO = [PredictIO sharedInstance];
     predictIO.delegate = self;
     predictIO.apiKey = @"YOUR-API-KEY";
 ...
 }
 ```
-##### Start PredictIO
+##### Start Predict.io
 This starts predict.io if the delegate and the API-Key are set, otherwise it returns an Error.
 ```Objective-C
 /* 
@@ -42,7 +42,7 @@ This starts predict.io if the delegate and the API-Key are set, otherwise it ret
     }
 }];
 ```
-##### Stop PredictIO
+##### Stop Predict.io
 ```Objective-C
 - (void)stop;
 ```
@@ -65,11 +65,11 @@ Manually activate the GPS for a short period of time.
 ```Objective-C
 [[PredictIO sharedInstance] kickStartGPS];
 ```
-##### PredictIO Status
+##### Predict.io Status
 This method returns the status of PredictIO.predictIOStatus (i.e. if it is active or not).
 ```Objective-C
 /* 
- * This method returns predictio's status, PredictIOStatus (i.e. if it is active or not).
+ * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
  * Discussion: PredictIOStatus represents the current predict.io state.
  * PredictIOStatusActive: predict.io is in a working, active state.
  * PredictIOStatusLocationServicesDisabled: predict.io is not in a working state as the location services are disabled.
