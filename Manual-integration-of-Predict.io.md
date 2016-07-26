@@ -1,4 +1,4 @@
-###Integrate PredictIO lib
+###Integrate Predict.io lib
 #####Add SDK files to your project: 
 + Select File -> Add Files to "YourApp.xcodeproject"
 + Find and select the folder that contains the SDK (PredictIO.h and libPredictIO.a)
