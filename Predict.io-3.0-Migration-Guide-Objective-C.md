@@ -1,4 +1,4 @@
-Predict.io 3.0 is the major release of Predict.io, a delightful Parking solution for iOS. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
+predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
 
 This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
 
