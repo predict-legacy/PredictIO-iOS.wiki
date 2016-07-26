@@ -1,17 +1,17 @@
 ### Setting up the SDK
 #### Overview
-* Instantiate PredictIO - Instantiate predict.io and setup the delegate.
-* Start PredictIO - Start getting call backs from predict.io. 
-* Stop PreditIO - Stop getting call backs from predict.io.
+* Instantiate Predict.io - Instantiate predict.io and setup the delegate.
+* Start Predict.io - Start getting call backs from predict.io. 
+* Stop Predict.io - Stop getting call backs from predict.io.
 * Kick Start GPS - Manually activate GPS for a short period of time.
-* PredictIO Status - This method shows whether predict.io is active or not.
+* Predict.io Status - This method shows whether predict.io is active or not.
 * Device Identifier - An alphanumeric string that uniquely identifies a device to predict.io.
 
 #### Details
-##### Instantiate PredictIO
-Here we instantiate PredictIO, set the API key and its delegate.
+##### Instantiate Predict.io
+Here we instantiate Predict.io, set the API key and its delegate.
 ```Swift
-// Implement PredictIODelegate in your AppDelegate and instantiate PredictIO Object
+// Implement PredictIODelegate in your AppDelegate and instantiate Predict.io Object
 func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
 
 ...
@@ -22,7 +22,7 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
 ...
 }
 ```
-##### Start PredictIO
+##### Start Predict.io
 This starts predict.io if the delegate and the API-Key are set, otherwise it returns an Error.
 ```Swift
 /* 
@@ -42,7 +42,7 @@ PredictIO.sharedInstance().startWithCompletionHandler ({
     }
 })
 ```
-##### Stop PredictIO
+##### Stop Predict.io
 ```Swift
 func stop()
 ```
@@ -65,7 +65,7 @@ func kickStartGPS()
 ```Swift
 PredictIO.sharedInstance().kickStartGPS()
 ```
-##### PredictIO Status
+##### Predict.io Status
 This method returns the status of PredictIO.predictIOStatus (i.e. if it is active or not).
 ```Swift
 /* 
