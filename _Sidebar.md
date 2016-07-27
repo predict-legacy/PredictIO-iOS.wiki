@@ -1,19 +1,19 @@
-##### [Home](https://github.com/predict-io/PredictIO-iOS/wiki)
+###### [Home](https://github.com/predict-io/PredictIO-iOS/wiki)
 
-##### [Use Cases](https://github.com/predict-io/PredictIO-iOS/wiki/Use-Cases)
+###### [Use Cases](https://github.com/predict-io/PredictIO-iOS/wiki/Use-Cases)
 
-##### [Manual integration of predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Manual-integration-of-predict.io)
+###### [Manual integration of predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Manual-integration-of-predict.io)
 
-##### [Getting Location Events in the Background](https://github.com/predict-io/PredictIO-iOS/wiki/Getting-Location-Events-in-the-Background)
+###### [Getting Location Events in the Background](https://github.com/predict-io/PredictIO-iOS/wiki/Getting-Location-Events-in-the-Background)
 
-##### [CocoaPods Integration Guide](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
+###### [CocoaPods Integration Guide](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
 
-##### [Objective C Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)
+###### [Objective C Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)
 
-##### [Swift Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)
+###### [Swift Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)
 
-##### [Objective C Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0)
+###### [Objective C Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0)
 
-##### [Swift Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0)
+###### [Swift Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0)
 
-##### [FAQs](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs)
+###### [FAQs](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs)
