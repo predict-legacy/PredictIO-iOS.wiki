@@ -6,7 +6,7 @@
 
 ###### [Getting Location Events in the Background](https://github.com/predict-io/PredictIO-iOS/wiki/Getting-Location-Events-in-the-Background)
 
-###### [CocoaPods Integration Guide](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
+###### [Integrating predict.io using CocoaPods](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
 
 ###### [Objective C Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)
 
