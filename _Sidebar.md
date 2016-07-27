@@ -2,11 +2,11 @@
 
 ###### [Use Cases](https://github.com/predict-io/PredictIO-iOS/wiki/Use-Cases)
 
+###### [Integrating predict.io using CocoaPods](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
+
 ###### [Manual integration of predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Manual-integration-of-predict.io)
 
 ###### [Getting Location Events in the Background](https://github.com/predict-io/PredictIO-iOS/wiki/Getting-Location-Events-in-the-Background)
-
-###### [Integrating predict.io using CocoaPods](https://github.com/predict-io/PredictIO-iOS/wiki/CocoaPods-Integration-Guide)
 
 ###### [Objective C Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)
 
