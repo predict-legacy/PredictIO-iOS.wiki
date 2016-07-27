@@ -2,11 +2,10 @@
 ## General information
 The information below provides you with links and explanations to help you find your way around the predict.io SDK Integration guides and how to test your SDK.
 
-### In-App call backs:
+### In-App call backs
 Once your App (with predict.io) is started, it will continuously monitor user activities (of course that is battery optimised). Whenever predict.io detects any event (started/ended journey etc) it will inform your App using call back methods; i.e Protocols in iOS. Here is more details on how to work with [Protocols](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithProtocols/WorkingwithProtocols.html).
 
-### Testing:
-
+### Testing
 To make sure that you have integrated correctly our SDK before going live please follow the instructions below to test your implementation before (and after) you submit the app to the stores. This is very important. 
 
 Always do field tests, and choose your locations wisely:
