@@ -22,7 +22,7 @@ Always do field tests, and choose your locations wisely:
 ##  What can I do with this SDK?
 predict.io allows you to retrieve real-time updates on the mobility status of a user. You can run the API in iOS apps. No additional hardware is required.
 
-Main features include detecting when a user…
+Main features include detecting when a user:
 * has arrived at a destination.
 * has just started a journey.
 
