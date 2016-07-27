@@ -66,7 +66,7 @@ Manually activate the GPS for a short period of time.
 [[PredictIO sharedInstance] kickStartGPS];
 ```
 ##### Predict.io Status
-This method returns the status of PredictIO.predictIOStatus (i.e. if it is active or not).
+This method returns the status of Predict.io. predictIOStatus (i.e. if it is active or not).
 ```Objective-C
 /* 
  * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
