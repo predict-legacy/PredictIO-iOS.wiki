@@ -110,7 +110,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @param departureLocation: Location from where the user will depart
  * @param transportationMode: Mode of transport
  */ 
-func departingFromLocation(departureLocation: CLLocation, transportationMode: TransportationMode) 
+func departingFromLocation(departureLocation: CLLocation!, transportationMode: TransportationMode) 
 ```
 ##### Departed location
 This method is invoked when predict.io detects that the user has just departed
@@ -122,7 +122,7 @@ This method is invoked when predict.io detects that the user has just departed
  * @param departureTime: Start time of the trip
  * @param transportationMode: Mode of transport
  */
-func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportationMode: TransportationMode) 
+func departedLocation(departureLocation: CLLocation!, departureTime: NSDate!, transportationMode: TransportationMode) 
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
@@ -148,7 +148,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param arrivalTime: Stop time of trip
  * @param transportationMode: Mode of transport
  */
-func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportationMode: TransportationMode) 
+func arrivalSuspectedFromLocation(departureLocation: CLLocation!, arrivalLocation: CLLocation!, departureTime: NSDate!, arrivalTime: NSDate!, transportationMode: TransportationMode) 
 ```
 ##### Arrived at location
 This method is invoked when predict.io detects that the user has just arrived at destination.
@@ -161,7 +161,7 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param arrivalTime: Stop time of trip
  * @param transportationMode: Mode of transport
  */
-func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportationMode: TransportationMode) 
+func arrivedAtLocation(arrivalLocation: CLLocation!, departureLocation: CLLocation!, arrivalTime: NSDate!, departureTime: NSDate!, transportationMode: TransportationMode) 
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
@@ -171,7 +171,7 @@ This method is invoked when predict.io detects that the user is searching for a 
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
-func searchingInPerimeter(searchingLocation: CLLocation) 
+func searchingInPerimeter(searchingLocation: CLLocation!) 
 ```
 ##### Did update location
 This method is invoked when new location information is received from location services
@@ -182,7 +182,7 @@ This method is invoked when new location information is received from location s
  * Since, it is not recommended to use multiple location managers in a single app
  * @param location: New location
  */
-func didUpdateLocation(location: CLLocation)
+func didUpdateLocation(location: CLLocation!)
 ```
 ## Notifications
 ```Objective-C
