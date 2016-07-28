@@ -64,19 +64,19 @@ We also changed the call back functions of SDK and detect the transport mode whi
 
 ### Vacating Parking
 ```Swift
-func vacatingParking(location: CLLocation)
+func vacatingParking(location: CLLocation!)
 ```
 You should update it to:
 ```Swift
-func departingFromLocation(departureLocation: CLLocation, transportationMode: TransportationMode)
+func departingFromLocation(departureLocation: CLLocation!, transportationMode: TransportationMode)
 ```
 ### Vacated Parking
 ```Swift
-func vacatedParking(location: CLLocation, startTime: NSDate)
+func vacatedParking(location: CLLocation!, startTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func departedLocation(departureLocation: CLLocation, departureTime: NSDate, transportationMode: TransportationMode)
+func departedLocation(departureLocation: CLLocation!, departureTime: NSDate!, transportationMode: TransportationMode)
 ```
 ### Vacated Parking Canceled
 ```Swift
@@ -89,27 +89,27 @@ func departureCanceled()
 
 ### Vehicle Parked Suspected
 ```Swift
-func vehicleParkedSuspected(location: CLLocation, startTime: NSDate, stopTime: NSDate)
+func vehicleParkedSuspected(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, parkedTime stopTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func arrivalSuspectedFromLocation(departureLocation: CLLocation, arrivalLocation: CLLocation, departureTime: NSDate, arrivalTime: NSDate, transportationMode: TransportationMode)
+func arrivalSuspectedFromLocation(departureLocation: CLLocation!, arrivalLocation: CLLocation!, departureTime: NSDate!, arrivalTime: NSDate!, transportationMode: TransportationMode)
 ```
 
 ### Vehicle Parked
-```Objective-C
-func vehicleParked(location: CLLocation, startTime: NSDate, stopTime: NSDate)
+```Swift
+func vehicleParked(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, stopTime: NSDate!)
 ```
 You should update it to:
-```Objective-C
-func arrivedAtLocation(arrivalLocation: CLLocation, departureLocation: CLLocation, arrivalTime: NSDate, departureTime: NSDate, transportationMode: TransportationMode)
+```Swift
+func arrivedAtLocation(arrivalLocation: CLLocation!, departureLocation: CLLocation!, arrivalTime: NSDate!, departureTime: NSDate!, transportationMode: TransportationMode) 
 ```
 
 ### Searching Parking
-```Objective-C
-func searchingParking(location: CLLocation)
+```Swift
+func searchingParking(location: CLLocation!)
 ```
 You should update it to:
 ```Objective-C
-func searchingInPerimeter(searchingLocation: CLLocation)
+func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
