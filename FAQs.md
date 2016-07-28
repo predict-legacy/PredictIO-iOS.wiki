@@ -47,11 +47,6 @@ We have gone through several security audits with large corporates. We are confi
 When you implement the [predict.io](http://www.predict.io/) SDK, we collect non-PII (anonymous) data of the users using the SDK. This includes events data as well as device data to improve the service e.g. regarding performance and battery consumption (see [Terms of Service](http://www.predict.io/terms-of-service/) for more details).
 
 # Setup
-## How can I get my API key to work with the SDK?
-For security reasons, after confirming your email you will get a separate message with all the necessary information you need including your predict.io developer key.
-
-Please notice that your individual license key will be generated manually during our office hours (Monday – Friday from 9:00 am to 6:30 pm (GMT+2)).
-
 ## How do I test integration?
 To make sure that you have integrated correctly our SDK before going live please follow the instructions below to test your implementation before (and after) you submit the app to the stores. This is very important. 
 
