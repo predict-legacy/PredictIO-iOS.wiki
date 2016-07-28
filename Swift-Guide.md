@@ -1,11 +1,11 @@
 ### Setting up the SDK
 #### Overview
-* Instantiate Predict.io - Instantiate predict.io and setup the delegate.
-* Start Predict.io - Start getting call backs from predict.io. 
-* Stop Predict.io - Stop getting call backs from predict.io.
-* Kick Start GPS - Manually activate GPS for a short period of time.
-* Predict.io Status - This method shows whether predict.io is active or not.
-* Device Identifier - An alphanumeric string that uniquely identifies a device to predict.io.
+* Instantiate predict.io - Instantiate predict.io and setup the delegate.
+* Start predict.io - Start getting call backs from predict.io. 
+* Stop predict.io - Stop getting call backs from predict.io.
+* Kick start GPS - Manually activate GPS for a short period of time.
+* Get predict.io status - Check status of predict.io, whether it is active or not.
+* Get device identifier - An alphanumeric string that uniquely identifies a device to predict.io.
 
 #### Details
 ##### Instantiate Predict.io
@@ -66,7 +66,7 @@ func kickStartGPS()
 PredictIO.sharedInstance().kickStartGPS()
 ```
 ##### Predict.io Status
-This method returns the status of PredictIO.predictIOStatus (i.e. if it is active or not).
+This method returns the status of Predict.io, PredictIOStatus (i.e. if it is active or not).
 ```Swift
 /* 
  * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
