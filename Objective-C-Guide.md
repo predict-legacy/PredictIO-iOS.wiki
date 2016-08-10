@@ -85,6 +85,9 @@ PredictIOStatus status = [[PredictIO sharedInstance] status];
 ##### Device Identifier
 An alphanumeric string that uniquely identifies a device to predict.io.
 ```Objective-C
+/*
+ * An alphanumeric string that uniquely identifies a device to the predict.io
+ */
 - (NSString *)deviceIdentifier;
 ```
 ###### Sample code
