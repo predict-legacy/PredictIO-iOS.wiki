@@ -133,7 +133,7 @@ This method is invoked when predict.io is unable to validate the last departure 
 /* 
  * This method is invoked when predict.io is unable to validate the last departure event. 
  * This can be due to invalid data received from sensors or the trip amplitude. 
- * i.e. If the trip takes less than 5 minutes or the distance travelled is less than 3km
+ * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
  */
 func departureCanceled() 
 ```
