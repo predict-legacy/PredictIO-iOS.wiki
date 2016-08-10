@@ -85,6 +85,9 @@ let status = PredictIO.sharedInstance().status()
 ##### Device Identifier
 An alphanumeric string that uniquely identifies a device to predict.io.
 ```Swift
+/*
+ * An alphanumeric string that uniquely identifies a device to the predict.io
+ */
 func deviceIdentifier() -> String
 ```
 ###### Sample code
