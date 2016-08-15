@@ -83,8 +83,7 @@ We also changed the call back functions of SDK. We also detect the transport mod
 ```
 You should update it to:
 ```Objective-C
-- (void)departingFromLocation:(CLLocation *)departureLocation
-           transportationMode:(TransportationMode)transportationMode;
+- (void)departing:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vacated Parking
@@ -94,9 +93,7 @@ You should update it to:
 ```
 You should update it to:
 ```Objective-C
-- (void)departedLocation:(CLLocation *)departureLocation
-           departureTime:(NSDate *)departureTime
-      transportationMode:(TransportationMode)transportationMode;
+- (void)departed:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vacated Parking Canceled
@@ -116,13 +113,8 @@ You should update it to:
 ```
 You should update it to:
 ```Objective-C
-- (void)arrivalSuspectedFromLocation:(CLLocation *)departureLocation
-                     arrivalLocation:(CLLocation *)arrivalLocation
-                       departureTime:(NSDate *)departureTime
-                         arrivalTime:(NSDate *)arrivalTime
-                  transportationMode:(TransportationMode)transportationMode;
+- (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
 ```
-
 
 ### Vehicle Parked
 ```Objective-C
@@ -132,11 +124,7 @@ You should update it to:
 ```
 You should update it to:
 ```Objective-C
-- (void)arrivedAtLocation:(CLLocation *)arrivalLocation
-        departureLocation:(CLLocation *)departureLocation
-              arrivalTime:(NSDate *)arrivalTime
-            departureTime:(NSDate *)departureTime
-       transportationMode:(TransportationMode)transportationMode;
+- (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 
 ### Searching Parking
