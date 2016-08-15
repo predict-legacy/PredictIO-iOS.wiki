@@ -22,15 +22,15 @@ To start SDK.
        if error != nil {
            print("Error : \(error.description)")
        }
-   })
+ })
 ```
 You should update it to:
 ```Swift
-  PredictIO.sharedInstance().startWithCompletionHandler({(error: NSError) -> Void in
+ PredictIO.sharedInstance().startWithCompletionHandler({(error: NSError) -> Void in
        if error != nil {
            print("Error : \(error.description)")
        }
-  })
+ })
 ```
 ## Stop SDK
 To stop SDK.
