@@ -17,15 +17,15 @@ You should update it to:
 ## Instantiate SDK
 To initiate the SDK and setting up delegate. 
 ```Objective-C
-    Parktag *parktag = [Parktag sharedInstance];
-    parktag.delegate = self;
-    parktag.apiKey = @"YOUR-API-KEY";
+ Parktag *parktag = [Parktag sharedInstance];
+ parktag.delegate = self;
+ parktag.apiKey = @"YOUR-API-KEY";
 ```
 You should update it to:
 ```Objective-C
-    PredictIO *predictIO = [PredictIO sharedInstance];
-    predictIO.delegate = self;
-    predictIO.apiKey = @"YOUR-API-KEY";
+ PredictIO *predictIO = [PredictIO sharedInstance];
+ predictIO.delegate = self;
+ predictIO.apiKey = @"YOUR-API-KEY";
 ```
 
 ## Starting SDK
@@ -69,11 +69,11 @@ You should update it to:
 ## Implementing Protocol
 We've changed the protocol of our SDK. If you were implementing the old version of protocol.
 ```Objective-C
-   <ParktagDelegate>
+ <ParktagDelegate>
 ```
 You should update it to:
 ```Objective-C
-   <PredictIODelegate>
+ <PredictIODelegate>
 ```
 
 ## Delegate Methods 
@@ -136,5 +136,14 @@ You should update it to:
 You should update it to:
 ```Objective-C
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
+```
+
+### Transportation Mode
+You should add this:
+```Objective-C
+/* This method is invoked when predict.io detects transportation mode
+ * @param: transportationMode: Mode of transportation
+ */
+- (void)transportationMode:(TransportationMode)transportationMode;
 ```
 _For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)._
