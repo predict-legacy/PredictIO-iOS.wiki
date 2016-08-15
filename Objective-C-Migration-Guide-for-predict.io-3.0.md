@@ -1,6 +1,8 @@
 predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure. In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object for more details [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment)
+This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure. 
+
+_In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object for more details [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment)_
 
 ## Import Headers
 We've changed the header file for our SDK to support new feature. If you were including the old version of header file
@@ -135,3 +137,4 @@ You should update it to:
 ```Objective-C
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
 ```
+_For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)._
