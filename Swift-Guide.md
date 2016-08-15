@@ -103,6 +103,7 @@ let deviceIdentifier = PredictIO.sharedInstance().deviceIdentifier()
 * arrivedAtLocation -  Invoked when the user has just arrived at the destination.
 * searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
 * didUpdateLocation - Invoked when new location information is received from location services.
+* transportationMode - Invoked when transportation mode is detected.
 
 ####Details
 ##### Departing from location -
@@ -187,6 +188,16 @@ This method is invoked when new location information is received from location s
  */
 func didUpdateLocation(location: CLLocation!)
 ```
+
+##### Transportation Mode
+This method is invoked when predict.io detects transportation mode
+```Swift
+/* This method is invoked when predict.io detects transportation mode
+ * @param: transportationMode: Mode of transportation
+ */
+func transportationMode(transportationMode: TransportationMode)
+```
+
 ## Notifications
 ```Objective-C
 /* 
