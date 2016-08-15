@@ -1,6 +1,6 @@
 predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
+This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure. In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object for more details [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment) 
 
 ## Instantiate SDK
 To initiate the SDK and setting up delegate. 
@@ -68,7 +68,7 @@ func vacatingParking(location: CLLocation!)
 ```
 You should update it to:
 ```Swift
-func departingFromLocation(departureLocation: CLLocation!, transportationMode: TransportationMode)
+func departing(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking
 ```Swift
@@ -76,7 +76,7 @@ func vacatedParking(location: CLLocation!, startTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func departedLocation(departureLocation: CLLocation!, departureTime: NSDate!, transportationMode: TransportationMode)
+func departed(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking Canceled
 ```Swift
@@ -93,7 +93,7 @@ func vehicleParkedSuspected(vacatedLocation: CLLocation!, parkedLocation: CLLoca
 ```
 You should update it to:
 ```Swift
-func arrivalSuspectedFromLocation(departureLocation: CLLocation!, arrivalLocation: CLLocation!, departureTime: NSDate!, arrivalTime: NSDate!, transportationMode: TransportationMode)
+func arrivalSuspected(tripSegment: PIOTripSegment!)
 ```
 
 ### Vehicle Parked
@@ -102,7 +102,7 @@ func vehicleParked(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, va
 ```
 You should update it to:
 ```Swift
-func arrivedAtLocation(arrivalLocation: CLLocation!, departureLocation: CLLocation!, arrivalTime: NSDate!, departureTime: NSDate!, transportationMode: TransportationMode) 
+func arrived(tripSegment: PIOTripSegment!)
 ```
 
 ### Searching Parking
