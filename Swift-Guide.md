@@ -94,39 +94,52 @@ func deviceIdentifier() -> String
 ```Swift
 let deviceIdentifier = PredictIO.sharedInstance().deviceIdentifier()
 ```
+### PIOTripSegment
+PIOTripSegment represents a trip segment that contains departureLocation, arrivalLocation, departureTime, arrivalTime and transportationMode.
+```Swift
+    let departureTime: NSDate;
+    let arrivalTime: NSDate;
+    let departureLocation: CLLocation;
+    let arrivalLocation: CLLocation;
+    let transportationMode: TransportationMode
+```
+
 ### SDK Functions
 #### Overview
-* departingFromLocation - Invoked when the user is about to depart.
-* departedLocation - Invoked when the user has just departed.
+* departing - Invoked when the user is about to depart.
+* departed - Invoked when the user has just departed.
 * departureCanceled - Invoked when the last departure event is unable to validate.
-* arrivalSuspectedFromLocation - Invoked when predict.io suspects that the user has just arrived.
-* arrivedAtLocation -  Invoked when the user has just arrived at the destination.
+* arrivalSuspected - Invoked when predict.io suspects that the user has just arrived.
+* arrived - Invoked when the user has just arrived at the destination.
 * searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
 * didUpdateLocation - Invoked when new location information is received from location services.
 * transportationMode - Invoked when transportation mode is detected.
 
 ####Details
-##### Departing from location -
+##### Departing
 This method is invoked when predict.io detects that the user is about to depart
 ```Swift
-/* 
- * This method is invoked when predict.io detects that the user is about to leave their location
- * @param departureLocation: Location from where the user will depart
- * @param transportationMode: Mode of transport
- */ 
-func departingFromLocation(departureLocation: CLLocation!, transportationMode: TransportationMode) 
+/* This method is invoked when predict.io detects that the user is about to depart
+ * from his location and is approaching to his vehicle
+ * @param tripSegment: PIOTripSegment having departing event information
+ * @discussion: At this point only following properties will be populated,
+ *   departureLocation: The Location from where the user departed
+ *   transportationMode: Mode of transportation
+ */
+func departing(tripSegment: PIOTripSegment!)
 ```
-##### Departed location
+##### Departed
 This method is invoked when predict.io detects that the user has just departed
 ```Swift
-/* 
- * This method is invoked when predict.io detects that the user has just departed 
- * from their location and started a new trip
- * @param departureLocation: Location from where the user departed
- * @param departureTime: Start time of the trip
- * @param transportationMode: Mode of transport
+/* This method is invoked when predict.io detects that the user has just departed
+ * from his location and have started a new trip
+ * @param tripSegment: PIOTripSegment have departed event information
+ * @discussion: At this point only following properties will be populated,
+ *   departureLocation: The Location from where the user departed
+ *   departureTime: Start time of the trip
+ *   transportationMode: Mode of transportation
  */
-func departedLocation(departureLocation: CLLocation!, departureTime: NSDate!, transportationMode: TransportationMode) 
+func departed(tripSegment: PIOTripSegment) 
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
@@ -138,34 +151,36 @@ This method is invoked when predict.io is unable to validate the last departure 
  */
 func departureCanceled() 
 ```
-##### Arrival suspected from location
+##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
 ```Swift
-/* 
- * This method is invoked when predict.io suspects that the user has just arrived 
- * at their location and ended a trip
+/* This method is invoked when predict.io suspects that the user has just arrived
+ * at his location and have ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
- * If you only need confirmed arrival events, use arrivedAtLocation method (below) instead
- * @param departureLocation: Location where the user departed
- * @param arrivalLocation: Location where the user arrived and ended the trip
- * @param departureTime: Start time of trip
- * @param arrivalTime: Stop time of trip
- * @param transportationMode: Mode of transport
+ * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
+ * @param tripSegment: PIOTripSegment have arrivalSuspected event information
+ * @discussion: At this point only following properties will be populated,
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Start time of trip
+ *  arrivalTime: Stop time of trip
+ *  transportationMode: Mode of transportation
  */
-func arrivalSuspectedFromLocation(departureLocation: CLLocation!, arrivalLocation: CLLocation!, departureTime: NSDate!, arrivalTime: NSDate!, transportationMode: TransportationMode) 
+func arrivalSuspected(tripSegment: PIOTripSegment) 
 ```
-##### Arrived at location
+##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```Swift
-/* 
- * This method is invoked when predict.io detects that the user has just arrived at destination
- * @param arrivalLocation: Location where the user arrived and ended a trip
- * @param departureLocation: Location from where the user departed
- * @param departureTime: Start time of trip
- * @param arrivalTime: Stop time of trip
- * @param transportationMode: Mode of transport
+/* This method is invoked when predict.io detects that the user has just arrived at destination
+ * @param tripSegment: PIOTripSegment have arrived event information
+ * @discussion: At this point only following properties will be populated,
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Start time of trip
+ *  arrivalTime: Stop time of trip
+ *  transportationMode: Mode of transportation
  */
-func arrivedAtLocation(arrivalLocation: CLLocation!, departureLocation: CLLocation!, arrivalTime: NSDate!, departureTime: NSDate!, transportationMode: TransportationMode) 
+func arrived(tripSegment: PIOTripSegment) 
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
