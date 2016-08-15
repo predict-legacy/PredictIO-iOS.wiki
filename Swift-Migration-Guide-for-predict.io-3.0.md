@@ -5,15 +5,15 @@ This guide is provided in order to ease the transition of existing applications 
 ## Instantiate SDK
 To initiate the SDK and setting up delegate. 
 ```Swift
-    var parktag: Parktag = Parktag.sharedInstance()
-    parktag.delegate = self
-    parktag.apiKey = "YOUR-API-KEY"
+ var parktag: Parktag = Parktag.sharedInstance()
+ parktag.delegate = self
+ parktag.apiKey = "YOUR-API-KEY"
 ```
 You should update it to:
 ```Swift
-    var predictIO: PredictIO = PredictIO.sharedInstance()
-    predictIO.delegate = self
-    predictIO.apiKey = "YOUR-API-KEY"
+ var predictIO: PredictIO = PredictIO.sharedInstance()
+ predictIO.delegate = self
+ predictIO.apiKey = "YOUR-API-KEY"
 ```
 ## Starting SDK
 To start SDK.
@@ -35,11 +35,11 @@ You should update it to:
 ## Stop SDK
 To stop SDK.
 ```Swift
-Parktag.sharedInstance().stop()
+ Parktag.sharedInstance().stop()
 ```
 You should update it to:
 ```Swift
-PredictIO.sharedInstance().stop()
+ PredictIO.sharedInstance().stop()
 ```
 ## Kick Start GPS
 For kick start GPS.
@@ -53,65 +53,65 @@ You should update it to:
 ## Implementing Protocol
 We've changed the protocol of our SDK. If you were implementing the old version of protocol.
 ```Swift
-   ParktagDelegate
+ ParktagDelegate
 ```
 You should update it to:
 ```Swift
-   PredictIODelegate
+ PredictIODelegate
 ```
 ## Delegate Methods 
 We also changed the call back functions of SDK and detect the transport mode which is provided in SDK call back functions. Below is the list of changed function.
 
 ### Vacating Parking
 ```Swift
-func vacatingParking(location: CLLocation!)
+ func vacatingParking(location: CLLocation!)
 ```
 You should update it to:
 ```Swift
-func departing(tripSegment: PIOTripSegment!)
+ func departing(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking
 ```Swift
-func vacatedParking(location: CLLocation!, startTime: NSDate!)
+ func vacatedParking(location: CLLocation!, startTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func departed(tripSegment: PIOTripSegment!)
+ func departed(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking Canceled
 ```Swift
-func vacatedParkingCanceled()
+ func vacatedParkingCanceled()
 ```
 You should update it to:
 ```Swift
-func departureCanceled()
+ func departureCanceled()
 ```
 
 ### Vehicle Parked Suspected
 ```Swift
-func vehicleParkedSuspected(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, parkedTime stopTime: NSDate!)
+ func vehicleParkedSuspected(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, parkedTime stopTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func arrivalSuspected(tripSegment: PIOTripSegment!)
+ func arrivalSuspected(tripSegment: PIOTripSegment!)
 ```
 
 ### Vehicle Parked
 ```Swift
-func vehicleParked(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, stopTime: NSDate!)
+ func vehicleParked(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, stopTime: NSDate!)
 ```
 You should update it to:
 ```Swift
-func arrived(tripSegment: PIOTripSegment!)
+ func arrived(tripSegment: PIOTripSegment!)
 ```
 
 ### Searching Parking
 ```Swift
-func searchingParking(location: CLLocation!)
+ func searchingParking(location: CLLocation!)
 ```
 You should update it to:
 ```Objective-C
-func searchingInPerimeter(searchingLocation: CLLocation!)
+ func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 
 ### Transportation Mode
@@ -120,6 +120,6 @@ You should add this
 /* This method is invoked when predict.io detects transportation mode
  * @param: transportationMode: Mode of transportation
  */
-func transportationMode(transportationMode: TransportationMode)
+ func transportationMode(transportationMode: TransportationMode)
 ```
 _For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)._
