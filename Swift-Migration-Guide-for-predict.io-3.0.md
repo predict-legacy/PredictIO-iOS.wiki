@@ -114,7 +114,7 @@ You should update it to:
 func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 
-##### Transportation Mode
+### Transportation Mode
 You should add this 
 ```Swift
 /* This method is invoked when predict.io detects transportation mode
