@@ -94,6 +94,19 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 ```Objective-C
 NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
 ```
+### PIOTripSegment
+```Objective-C
+/** @brief Start time of trip */
+@property (strong, readonly) NSDate *departureTime;
+/** @brief Stop time of trip */
+@property (strong, readonly) NSDate *arrivalTime;
+/** @brief Location from where the user departed */
+@property (strong, readonly) CLLocation *departureLocation;
+/** @brief Location where the user arrived and ended the trip */
+@property (strong, readonly) CLLocation *arrivalLocation;
+/** @brief Predicted mode of transport */
+@property (nonatomic, readonly) TransportationMode transportationMode;
+```
 ### SDK Functions
 #### Overview
 * departingFromLocation - Invoked when the user is about to depart.
