@@ -103,6 +103,7 @@ NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
 * arrivedAtLocation -  Invoked when the user has just arrived at the destination.
 * searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
 * didUpdateLocation - Invoked when new location information is received from location services.
+* transportationMode - Invoked when transportation mode is detected.
 
 ####Details
 ##### Departing from location -
@@ -197,6 +198,14 @@ This method is invoked when new location information is received from location s
  * @param location: New location
  */
 - (void)didUpdateLocation:(CLLocation *)location;
+```
+##### Transportation Mode
+This method is invoked when predict.io detects transportation mode
+```Objective-C
+/* This method is invoked when predict.io detects transportation mode
+ * @param: transportationMode: Mode of transportation
+ */
+- (void)transportationMode:(TransportationMode)transportationMode;
 ```
 ## Notifications
 ```Objective-C
