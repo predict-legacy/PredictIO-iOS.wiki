@@ -113,3 +113,13 @@ You should update it to:
 ```Objective-C
 func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
+
+##### Transportation Mode
+You should add this 
+```Swift
+/* This method is invoked when predict.io detects transportation mode
+ * @param: transportationMode: Mode of transportation
+ */
+func transportationMode(transportationMode: TransportationMode)
+```
+_For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)._
