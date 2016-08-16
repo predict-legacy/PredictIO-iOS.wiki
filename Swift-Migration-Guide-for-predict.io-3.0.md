@@ -1,6 +1,6 @@
 predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure. In predict.io 3.0 instead of multiple parameters we are using PIOTripSegment object for more details [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment) 
+This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
 
 ## Instantiate SDK
 To initiate the SDK and setting up delegate. 
@@ -60,7 +60,7 @@ You should update it to:
  PredictIODelegate
 ```
 ## Delegate Methods 
-We also changed the call back functions of SDK and detect the transport mode which is provided in SDK call back functions. Below is the list of changed function.
+We have changed the call back functions of SDK, instead of multiple parameters we are using PIOTripSegment object and we also detect the transportation mode which is provided in separate SDK call back function, for more details on PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment). Below is the list of changed functions.
 
 ### Vacating Parking
 ```Swift
