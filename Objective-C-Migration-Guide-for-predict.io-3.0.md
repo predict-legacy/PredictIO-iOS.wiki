@@ -141,6 +141,6 @@ You should update it to:
 ### Transportation Mode
 You should add this:
 ```Objective-C
-- (void)transportationMode:(TransportationMode)transportationMode;
+- (void)transportationMode:(PIOTripSegment *)tripSegment;
 ```
 _For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)._
