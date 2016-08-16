@@ -95,13 +95,20 @@ func deviceIdentifier() -> String
 let deviceIdentifier = PredictIO.sharedInstance().deviceIdentifier()
 ```
 ### PIOTripSegment
-PIOTripSegment represents a trip segment that contains departureLocation, arrivalLocation, departureTime, arrivalTime and transportationMode.
+PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and current transportation mode.
 ```Swift
-    let departureTime: NSDate;
-    let arrivalTime: NSDate;
-    let departureLocation: CLLocation;
-    let arrivalLocation: CLLocation;
-    let transportationMode: TransportationMode
+class PIOTripSegment: NSObject {
+ /** Location from where the user departed */
+ let departureLocation: CLLocation;
+ /** Start time of trip */
+ let departureTime: NSDate;
+ /** Location where the user arrived and ended the trip */
+ let arrivalLocation: CLLocation;
+ /** Stop time of trip */
+ let arrivalTime: NSDate;
+ /** Predicted mode of transportation */
+ let transportationMode: TransportationMode
+}
 ```
 
 ### SDK Functions
@@ -124,7 +131,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @param tripSegment: PIOTripSegment having departing event information
  * @discussion: At this point only following properties will be populated,
  *   departureLocation: The Location from where the user departed
- *   transportationMode: Mode of transportation
+ *   departureTime: Start time of the trip
  */
 func departing(tripSegment: PIOTripSegment!)
 ```
@@ -137,7 +144,6 @@ This method is invoked when predict.io detects that the user has just departed
  * @discussion: At this point only following properties will be populated,
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
- *   transportationMode: Mode of transportation
  */
 func departed(tripSegment: PIOTripSegment) 
 ```
@@ -161,8 +167,8 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param tripSegment: PIOTripSegment have arrivalSuspected event information
  * @discussion: At this point only following properties will be populated,
  *  departureLocation: The Location from where the user departed
- *  arrivalLocation: The Location where the user arrived and ended the trip
  *  departureTime: Start time of trip
+ *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
  */
@@ -175,8 +181,8 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param tripSegment: PIOTripSegment have arrived event information
  * @discussion: At this point only following properties will be populated,
  *  departureLocation: The Location from where the user departed
- *  arrivalLocation: The Location where the user arrived and ended the trip
  *  departureTime: Start time of trip
+ *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
  */
@@ -210,7 +216,7 @@ This method is invoked when predict.io detects transportation mode
 /* This method is invoked when predict.io detects transportation mode
  * @param: transportationMode: Mode of transportation
  */
-func transportationMode(transportationMode: TransportationMode)
+func transportationMode(tripSegment: PIOTripSegment)
 ```
 
 ## Notifications
