@@ -95,18 +95,22 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
 ```
 ### PIOTripSegment
-PIOTripSegment represents a trip segment that contains departureLocation, arrivalLocation, departureTime, arrivalTime and transportationMode.
+PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and current transportation mode.
 ```Objective-C
-/** Start time of trip */
-@property (strong, readonly) NSDate *departureTime;
-/** Stop time of trip */
-@property (strong, readonly) NSDate *arrivalTime;
+@interface PIOTripSegment : NSObject
+
 /** Location from where the user departed */
 @property (strong, readonly) CLLocation *departureLocation;
+/** Start time of trip */
+@property (strong, readonly) NSDate *departureTime;
 /** Location where the user arrived and ended the trip */
 @property (strong, readonly) CLLocation *arrivalLocation;
-/** Predicted mode of transport */
+/** Stop time of trip */
+@property (strong, readonly) NSDate *arrivalTime;
+/** Predicted mode of transportation */
 @property (nonatomic, readonly) TransportationMode transportationMode;
+
+@end
 ```
 ### SDK Functions
 #### Overview
@@ -128,7 +132,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @param tripSegment: PIOTripSegment having departing event information
  * @discussion: At this point only following properties will be populated,
  *   departureLocation: The Location from where the user departed
- *   transportationMode:  Mode of transportation
+ *   departureTime: Start time of the trip
  */
 - (void)departing:(PIOTripSegment *)tripSegment;
 ```
@@ -141,7 +145,6 @@ This method is invoked when predict.io detects that the user has just departed
  * @discussion: At this point only following properties will be populated,
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
- *   transportationMode: Mode of transportation
  */
 - (void)departed:(PIOTripSegment *)tripSegment;
 ```
@@ -165,8 +168,8 @@ This method is invoked when predict.io suspects that the user has just arrived
  * @param tripSegment: PIOTripSegment have arrivalSuspected event information
  * @discussion: At this point only following properties will be populated,
  *  departureLocation: The Location from where the user departed
- *  arrivalLocation: The Location where the user arrived and ended the trip
  *  departureTime: Start time of trip
+ *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
  */
@@ -179,8 +182,8 @@ This method is invoked when predict.io detects that the user has just arrived at
  * @param tripSegment: PIOTripSegment have arrived event information
  * @discussion: At this point only following properties will be populated,
  *  departureLocation: The Location from where the user departed
- *  arrivalLocation: The Location where the user arrived and ended the trip
  *  departureTime: Start time of trip
+ *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
  */
