@@ -214,7 +214,11 @@ func didUpdateLocation(location: CLLocation!)
 This method is invoked when predict.io detects transportation mode
 ```Swift
 /* This method is invoked when predict.io detects transportation mode
- * @param: transportationMode: Mode of transportation
+ * @param tripSegment: PIOTripSegment have transportation Mode event information
+ * @discussion: At this point only following properties will be populated,
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Start time of trip
+ *  transportationMode: Mode of transportation
  */
 func transportationMode(tripSegment: PIOTripSegment)
 ```
