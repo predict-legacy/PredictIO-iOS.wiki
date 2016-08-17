@@ -1,11 +1,11 @@
 ### Setting up the SDK
 #### Overview
-* Instantiate predict.io - Instantiate predict.io and setup the delegate.
-* Start predict.io - Start getting call backs from predict.io. 
-* Stop predict.io - Stop getting call backs from predict.io.
-* Kick start GPS - Manually activate GPS for a short period of time.
-* Get predict.io status - Check status of predict.io, whether it is active or not.
-* Get device identifier - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
+* [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#start-predictio) - Start getting callbacks from predict.io. 
+* [Stop predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#stop-predictio) - Stop getting callbacks from predict.io.
+* [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
+* [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
+* [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
 #### Details
 ##### Instantiate predict.io
@@ -95,7 +95,7 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
 ```
 ### PIOTripSegment
-PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and current transportation mode.
+PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
 ```Objective-C
 @interface PIOTripSegment : NSObject
 
@@ -114,14 +114,14 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 ```
 ### SDK Functions
 #### Overview
-* departing - Invoked when the user is about to depart.
-* departed - Invoked when the user has just departed.
-* departureCanceled - Invoked when the last departure event is unable to validate.
-* transportationMode - Invoked when transportation mode is detected.
-* arrivalSuspected - Invoked when predict.io suspects that the user has just arrived.
-* arrived -  Invoked when the user has just arrived at the destination.
-* searchingInPerimeter - Invoked when the user is searching for a parking space at a specific location.
-* didUpdateLocation - Invoked when new location information is received from location services.
+* [departing](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departing) - Invoked when the user is about to depart.
+* [departed](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departed) - Invoked when the user has just departed.
+* [departureCanceled](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [transportationMode](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#transportation-mode) - Invoked when transportation mode is detected.
+* [arrivalSuspected](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrived) -  Invoked when the user has just arrived at the destination.
+* [searchingInPerimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [didUpdateLocation](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 
 ####Details
@@ -130,8 +130,8 @@ This method is invoked when predict.io detects that the user is about to depart
 ```Objective-C
 /* This method is invoked when predict.io detects that the user is about to depart
  * from his location and is approaching to his vehicle
- * @param tripSegment: PIOTripSegment having departing event information
- * @discussion: At this point only following properties will be populated,
+ * @param tripSegment: PIOTripSegment contains "departing" event information
+ * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
  */
 - (void)departing:(PIOTripSegment *)tripSegment;
@@ -141,8 +141,8 @@ This method is invoked when predict.io detects that the user has just departed
 ```Objective-C
 /* This method is invoked when predict.io detects that the user has just departed
  * from his location and have started a new trip
- * @param tripSegment: PIOTripSegment have departed event information
- * @discussion: At this point only following properties will be populated,
+ * @param tripSegment: PIOTripSegment contains "departed" event information
+ * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
  */
@@ -159,11 +159,11 @@ This method is invoked when predict.io is unable to validate the last departure 
 - (void)departureCanceled;
 ```
 ##### Transportation Mode
-This method is invoked when predict.io detects transportation mode
+This method is invoked when predict.io detects a transportation mode
 ```Objective-C
-/* This method is invoked when predict.io detects transportation mode
- * @param tripSegment: PIOTripSegment have transportation Mode event information
- * @discussion: At this point only following properties will be populated,
+/* This method is invoked when predict.io detects a transportation mode
+ * @param tripSegment: PIOTripSegment contains "transportation mode" event information
+ * @discussion: At this point only the following properties will be populated,
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  transportationMode: Mode of transportation
@@ -178,7 +178,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  * Most of the time it is followed by a confirmed arrivedAtLocation event
  * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
  * @param tripSegment: PIOTripSegment have arrivalSuspected event information
- * @discussion: At this point only following properties will be populated,
+ * @discussion: At this point only the following properties will be populated,
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
@@ -191,8 +191,8 @@ This method is invoked when predict.io suspects that the user has just arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```Objective-C
 /* This method is invoked when predict.io detects that the user has just arrived at destination
- * @param tripSegment: PIOTripSegment have arrived event information
- * @discussion: At this point only following properties will be populated,
+ * @param tripSegment: PIOTripSegment contains arrived event information
+ * @discussion: At this point only the following properties will be populated,
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
@@ -202,7 +202,7 @@ This method is invoked when predict.io detects that the user has just arrived at
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 ##### Searching in perimeter
-This method is invoked when predict.io detects that the user is searching for a parking space at a specific location.
+This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```Objective-C
 /* 
  * This method is invoked when predict.io detects that the user is searching for a 
@@ -216,8 +216,8 @@ This method is invoked when new location information is received from location s
 ```Objective-C
 /* 
  * This is invoked when new location information is received from location services
- * Implemented this method if you need raw GPS data, instead of creating new location manager
- * Since, it is not recommended to use multiple location managers in a single app
+ * Implemented this method if you need raw GPS data, instead of creating a new location manager 
+ * as, it is not recommended to use multiple location managers in a single app
  * @param location: New location
  */
 - (void)didUpdateLocation:(CLLocation *)location;
