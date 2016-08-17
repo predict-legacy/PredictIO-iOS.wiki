@@ -1,33 +1,35 @@
-predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
+predict.io 3.0 is a major release of the previously known ParkTAG SDK, an SDK used to build a parking app for iOS. The new structure of the SDK, opens up a wide range of new use cases outside parking
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure. 
+As a major release, following semantic versioning conventions,version 3.0 introduces several changes with its new architecture.
+
+This guide is provided in order to ease the transition for existing applications using ParkTag 2.x to the latest SDK version, as well as explain the new design and structure. 
 
 ## Import Headers
-We've changed the header file for our SDK to support new feature. If you were including the old version of header file
+We have changed the header file for our SDK to support new features. If you are using the old version of the header file:
 ```Objective-C
 #import "Parktag.h"
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 #import "PredictIO.h"
 ```
 
-## Instantiate SDK
-To initiate the SDK and setting up delegate. 
+## Instantiate the SDK
+To initiate the SDK and setting up the delegate you used this so far: 
 ```Objective-C
  Parktag *parktag = [Parktag sharedInstance];
  parktag.delegate = self;
  parktag.apiKey = @"YOUR-API-KEY";
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  PredictIO *predictIO = [PredictIO sharedInstance];
  predictIO.delegate = self;
  predictIO.apiKey = @"YOUR-API-KEY";
 ```
 
-## Starting SDK
-To start SDK.
+## Starting the SDK
+To start the SDK you used this so far:
 ```Objective-C
  [[Parktag sharedInstance] startWithCompletionHandler:^(NSError *error) {
         if (error) {
@@ -35,7 +37,7 @@ To start SDK.
         }
     }];
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  [[PredictIO sharedInstance] startWithCompletionHandler:^(NSError *error) {
         if (error) {
@@ -44,99 +46,106 @@ You should update it to:
    }];
 ```
 
-## Stop SDK
-To stop SDK.
+## Stop the SDK
+To stop the SDK you used this so far.
 ```Objective-C
  [[Parktag sharedInstance] stop];
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  [[PredictIO sharedInstance] stop];
 ```
 
 ## Kick Start GPS
-For kick start GPS.
+To kick start GPS you used this so far:
 ```Objective-C
  [[Parktag sharedInstance] kickStartGPS];
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  [[PredictIO sharedInstance] kickStartGPS];
 ```
 
-## Implementing Protocol
-We've changed the protocol of our SDK. If you were implementing the old version of protocol.
+## Implementing the Protocol
+We've changed the protocol of our SDK. If you were implementing the old version of the protocol:
 ```Objective-C
  <ParktagDelegate>
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  <PredictIODelegate>
 ```
 
 ## Delegate Methods 
-We have changed the call back functions of SDK, instead of multiple parameters we are using PIOTripSegment object and we also detect the transportation mode which is provided in separate SDK call back function, for more details on PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment). Below is the list of changed functions.
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment). 
+Below you find the list of changed functions and how to update them.
 ### Vacating Parking
+If you used this so far:
 ```Objective-C
 - (void)vacatingParking:(CLLocation *)location;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)departing:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vacated Parking
+If you used this so far:
 ```Objective-C
 - (void)vacatedParking:(CLLocation *)location 
              startTime:(NSDate *)startTime;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)departed:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vacated Parking Canceled
+If you used this so far:
 ```Objective-C
 - (void)vacatedParkingCanceled;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)departureCanceled;
 ```
 
 ### Vehicle Parked Suspected
+If you used this so far:
 ```Objective-C
 - (void)vehicleParkedSuspected:(CLLocation *)location 
                      startTime:(NSDate *)startTime 
                       stopTime:(NSDate *)stopTime;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vehicle Parked
+If you used this so far:
 ```Objective-C
 - (void)vehicleParked:(CLLocation *)location 
             startTime:(NSDate *)startTime 
              stopTime:(NSDate *)stopTime;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 
 ### Searching Parking
+If you used this so far:
 ```Objective-C
 - (void)searchingParking:(CLLocation *)location;
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
 ```
 
 ### Transportation Mode
-You should add this:
+To use the transportation mode, you have to add this:
 ```Objective-C
 - (void)transportationMode:(PIOTripSegment *)tripSegment;
 ```
