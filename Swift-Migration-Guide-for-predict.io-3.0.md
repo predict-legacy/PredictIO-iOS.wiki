@@ -1,22 +1,32 @@
-predict.io 3.0 is the major release of the previously known ParkTAG SDK, a delightful parking solution for iOS, that now is made available for a wide range of new uses cases. As a major release, following Semantic Versioning conventions, 3.0 introduces several changes with its new architecture.
+predict.io 3.0 is a major release of the previously known ParkTAG SDK, an SDK used to build a parking app for iOS. The new structure of the SDK, opens up a wide range of new use cases outside parking
 
-This guide is provided in order to ease the transition of existing applications using Parktag 2.X to the latest SDK, as well as explain the new design and structure.
+As a major release, following semantic versioning conventions, version 3.0 introduces several changes with its new architecture.
 
-## Instantiate SDK
-To initiate the SDK and setting up delegate. 
+This guide is provided in order to ease the transition for existing applications using ParkTag 2.x to the latest SDK version, as well as explain the new design and structure.
+
+## Overview
+* [Instantiate the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#instantiate-sdk)
+* [Starting the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#starting-sdk)
+* [Stop the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#stop-sdk)
+* [Kick Start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#kick-start-gps)
+* [Implementing the Protocol](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#implementing-protocol)
+* [Delegate Methods](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#delegate-methods)
+
+## Instantiate the SDK
+To initiate the SDK and setting up the delegate you used this so far: 
 ```Swift
  var parktag: Parktag = Parktag.sharedInstance()
  parktag.delegate = self
  parktag.apiKey = "YOUR-API-KEY"
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  var predictIO: PredictIO = PredictIO.sharedInstance()
  predictIO.delegate = self
  predictIO.apiKey = "YOUR-API-KEY"
 ```
-## Starting SDK
-To start SDK.
+## Starting the SDK
+To start the SDK you used this so far:
 ```Swift
  Parktag.sharedInstance().startWithCompletionHandler({(error: NSError) -> Void in
        if error != nil {
@@ -24,7 +34,7 @@ To start SDK.
        }
  })
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  PredictIO.sharedInstance().startWithCompletionHandler({(error: NSError) -> Void in
        if error != nil {
@@ -32,90 +42,97 @@ You should update it to:
        }
  })
 ```
-## Stop SDK
-To stop SDK.
+## Stop the SDK
+To stop the SDK you used this so far:
 ```Swift
  Parktag.sharedInstance().stop()
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  PredictIO.sharedInstance().stop()
 ```
 ## Kick Start GPS
-For kick start GPS.
+To kick start GPS you used this so far:
 ```Swift
  Parktag.sharedInstance().kickStartGPS()
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  PredictIO.sharedInstance().kickStartGPS()
 ```
-## Implementing Protocol
-We've changed the protocol of our SDK. If you were implementing the old version of protocol.
+## Implementing the Protocol
+We've changed the protocol of our SDK. If you were implementing the old version of the protocol:
 ```Swift
  ParktagDelegate
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  PredictIODelegate
 ```
 ## Delegate Methods 
-We have changed the call back functions of SDK, instead of multiple parameters we are using PIOTripSegment object and we also detect the transportation mode which is provided in separate SDK call back function, for more details on PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment). Below is the list of changed functions.
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function, For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment). 
+Below you find the list of changed functions and how to update them.
 
 ### Vacating Parking
+if you used this so far:
 ```Swift
  func vacatingParking(location: CLLocation!)
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  func departing(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking
+if you used this so far:
 ```Swift
  func vacatedParking(location: CLLocation!, startTime: NSDate!)
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  func departed(tripSegment: PIOTripSegment!)
 ```
 ### Vacated Parking Canceled
+if you used this so far:
 ```Swift
  func vacatedParkingCanceled()
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  func departureCanceled()
 ```
 
 ### Vehicle Parked Suspected
+if you used this so far:
 ```Swift
  func vehicleParkedSuspected(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, parkedTime stopTime: NSDate!)
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  func arrivalSuspected(tripSegment: PIOTripSegment!)
 ```
 
 ### Vehicle Parked
+if you used this so far:
 ```Swift
  func vehicleParked(vacatedLocation: CLLocation!, parkedLocation: CLLocation!, vacatedTime: NSDate!, stopTime: NSDate!)
 ```
-You should update it to:
+You have to update it to:
 ```Swift
  func arrived(tripSegment: PIOTripSegment!)
 ```
 
 ### Searching Parking
+If you used this so far:
 ```Swift
  func searchingParking(location: CLLocation!)
 ```
-You should update it to:
+You have to update it to:
 ```Objective-C
  func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 
 ### Transportation Mode
-You should add this 
+To use the transportation mode, you have to add this: 
 ```Swift
  func transportationMode(transportationMode: TransportationMode)
 ```
