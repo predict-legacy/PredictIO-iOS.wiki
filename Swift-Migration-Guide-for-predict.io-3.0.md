@@ -5,11 +5,11 @@ As a major release, following semantic versioning conventions, version 3.0 intro
 This guide is provided in order to ease the transition for existing applications using ParkTag 2.x to the latest SDK version, as well as explain the new design and structure.
 
 ## Overview
-* [Instantiate the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#instantiate-sdk)
-* [Starting the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#starting-sdk)
-* [Stop the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#stop-sdk)
+* [Instantiate the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#instantiate-the-sdk)
+* [Starting the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#starting-the-sdk)
+* [Stop the SDK](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#stop-the-sdk)
 * [Kick Start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#kick-start-gps)
-* [Implementing the Protocol](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#implementing-protocol)
+* [Implementing the Protocol](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#implementing-the-protocol)
 * [Delegate Methods](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#delegate-methods)
 
 ## Instantiate the SDK
