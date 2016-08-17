@@ -114,14 +114,14 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 ```
 ### SDK Functions
 #### Overview
-* [departing](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departing) - Invoked when the user is about to depart.
-* [departed](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departed) - Invoked when the user has just departed.
-* [departureCanceled](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [transportationMode](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#transportation-mode) - Invoked when transportation mode is detected.
-* [arrivalSuspected](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
-* [arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrived) -  Invoked when the user has just arrived at the destination.
-* [searchingInPerimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
-* [didUpdateLocation](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
+* [Departing](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departing) - Invoked when the user is about to depart.
+* [Departed](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departed) - Invoked when the user has just departed.
+* [Departure Canceled](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#transportation-mode) - Invoked when transportation mode is detected.
+* [Arrival Suspected](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrived) -  Invoked when the user has just arrived at the destination.
+* [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 
 ####Details
