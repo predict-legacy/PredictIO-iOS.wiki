@@ -1,7 +1,7 @@
 ### Setting up the SDK
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
-* [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#start-predictio) - Start getting callbacks from predict.io. 
+* [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#start-predictio) - Start getting callbacks from predict.io.
 * [Stop predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#stop-predictio) - Stop getting callbacks from predict.io.
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
@@ -26,7 +26,7 @@ Here we instantiate predict.io, set the API key and its delegate.
 ##### Start predict.io
 This starts predict.io if the delegate and the API-Key are set, otherwise it returns an Error.
 ```Objective-C
-/* 
+/*
  * This starts predict.io if the delegate and the API-Key are set, otherwise it returns an Error
  * @param handler: The argument to the completion handler block is an error object that contains
  * the description of the error. If predict.io is started successfully, then error object is nil
@@ -56,10 +56,10 @@ Manually activate the GPS for a short period of time.
 /*
  * Manually activate the GPS for a short period of time i.e. 90 seconds
  * predict.io manages the GPS for an optimal battery performance
- * if you need a more precise location updates in didUpdateLocations: method 
+ * if you need a more precise location updates in didUpdateLocations: method
  * use this method to make sure that the GPS is active.
  */
-- (void)kickStartGPS; 
+- (void)kickStartGPS;
 ```
 ###### Sample code
 ```Objective-C
@@ -68,7 +68,7 @@ Manually activate the GPS for a short period of time.
 ##### predict.io Status
 This method returns the status of predict.io, PredictIOStatus (i.e. if it is active or not).
 ```Objective-C
-/* 
+/*
  * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
  * Discussion: PredictIOStatus represents the current predict.io state.
  * PredictIOStatusActive: predict.io is in a working, active state.
@@ -109,6 +109,8 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 @property (strong, readonly) NSDate *arrivalTime;
 /** Predicted mode of transportation */
 @property (nonatomic, readonly) TransportationMode transportationMode;
+/** Trip Segment UUID */
+@property (strong, readonly) NSString *UUID;
 
 @end
 ```
@@ -133,6 +135,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @param tripSegment: PIOTripSegment contains "departing" event information
  * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
+ *   UUID: Trip Segment UUID
  */
 - (void)departing:(PIOTripSegment *)tripSegment;
 ```
@@ -145,15 +148,16 @@ This method is invoked when predict.io detects that the user has just departed
  * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
+ *   UUID: Trip Segment UUID
  */
 - (void)departed:(PIOTripSegment *)tripSegment;
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
 ```Objective-C
-/* 
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
+/*
+ * This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude.
  * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
  */
 - (void)departureCanceled;
@@ -167,6 +171,7 @@ This method is invoked when predict.io detects a transportation mode
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
 - (void)transportationMode:(PIOTripSegment *)tripSegment;
 ```
@@ -184,6 +189,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
 - (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
 ```
@@ -198,14 +204,15 @@ This method is invoked when predict.io detects that the user has just arrived at
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```Objective-C
-/* 
- * This method is invoked when predict.io detects that the user is searching for a 
+/*
+ * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
@@ -214,9 +221,9 @@ This method is invoked when predict.io detects that the user is searching for a 
 ##### Did update location
 This method is invoked when new location information is received from location services
 ```Objective-C
-/* 
+/*
  * This is invoked when new location information is received from location services
- * Implemented this method if you need raw GPS data, instead of creating a new location manager 
+ * Implemented this method if you need raw GPS data, instead of creating a new location manager
  * as, it is not recommended to use multiple location managers in a single app
  * @param location: New location
  */
@@ -224,7 +231,7 @@ This method is invoked when new location information is received from location s
 ```
 ## Notifications
 ```Objective-C
-/* 
+/*
  * These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from the userInfo property of NSNotification.
  */

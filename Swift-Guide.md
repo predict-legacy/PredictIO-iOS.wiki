@@ -1,7 +1,10 @@
+### Importing Objective-C into Swift
+To import a set of Objective-C files in Swift code, we rely on Objective-C bridging header to expose those files to Swift. Bridging header must named in following formate "ProjectName-Bridging-Header.h". Navigate to your project build settings and find the “Swift Compiler – Code Generation” section. Next to “Objective-C Bridging Header” you will need to add the name/path of your header file. We can import Objective-C classes using #import statements. Any class listed in this file will be able to be accessed from your swift classes.
+
 ### Setting up the SDK
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
-* [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#start-predictio) - Start getting call backs from predict.io. 
+* [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#start-predictio) - Start getting call backs from predict.io.
 * [Stop predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stop-predictio) - Stop getting call backs from predict.io.
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
@@ -25,12 +28,12 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
 ##### Start Predict.io
 This starts predict.io if the delegate and the API-Key are set, otherwise it returns an Error.
 ```Swift
-/* 
+/*
  * This starts predict.io if delegate and API-Key are set, otherwise it returns an Error
  * @param handler: The argument to the completion handler block is an error object that contains
  * the description of the error. If predict.io is started successfully, then error object is nil
  */
- 
+
 func startWithCompletionHandler(handler: (error: NSError) -> Void);
 ```
 ###### Sample code
@@ -56,10 +59,10 @@ Manually activate the GPS for a short period of time.
 /*
  * Manually activate the GPS for short period of time i.e. 90 seconds
  * predict.io manages the GPS for an optimal battery performance
- * if you need a more precise location updates in didUpdateLocations: method 
+ * if you need a more precise location updates in didUpdateLocations: method
  * use this method to make sure that the GPS is active.
  */
-func kickStartGPS() 
+func kickStartGPS()
 ```
 ###### Sample code
 ```Swift
@@ -68,7 +71,7 @@ PredictIO.sharedInstance().kickStartGPS()
 ##### Predict.io Status
 This method returns the status of Predict.io, PredictIOStatus (i.e. if it is active or not).
 ```Swift
-/* 
+/*
  * This method returns predict.io's status, PredictIOStatus (i.e. if it is active or not).
  * Discussion: PredictIOStatus represents the current predict.io state.
  * PredictIOStatusActive: predict.io is in a working, active state.
@@ -99,15 +102,17 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 ```Swift
 class PIOTripSegment: NSObject {
     /** Location from where the user departed */
-    let departureLocation: CLLocation;
+    let departureLocation: CLLocation
     /** Start time of trip */
-    let departureTime: NSDate;
+    let departureTime: NSDate
     /** Location where the user arrived and ended the trip */
-    let arrivalLocation: CLLocation;
+    let arrivalLocation: CLLocation
     /** Stop time of trip */
-    let arrivalTime: NSDate;
+    let arrivalTime: NSDate
     /** Predicted mode of transportation */
     let transportationMode: TransportationMode
+    /** Trip Segment UUID */
+    let UUID: NSString
 }
 ```
 
@@ -131,6 +136,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @param tripSegment: PIOTripSegment having "departing" event information
  * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
+ *   UUID: Trip Segment UUID
  */
 func departing(tripSegment: PIOTripSegment!)
 ```
@@ -143,18 +149,19 @@ This method is invoked when predict.io detects that the user has just departed
  * @discussion: At this point only the following properties will be populated,
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
+ *   UUID: Trip Segment UUID
  */
-func departed(tripSegment: PIOTripSegment) 
+func departed(tripSegment: PIOTripSegment)
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
 ```Swift
-/* 
- * This method is invoked when predict.io is unable to validate the last departure event. 
- * This can be due to invalid data received from sensors or the trip amplitude. 
+/*
+ * This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude.
  * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
  */
-func departureCanceled() 
+func departureCanceled()
 ```
 ##### Transportation Mode
 This method is invoked when predict.io detects a transportation mode
@@ -165,6 +172,7 @@ This method is invoked when predict.io detects a transportation mode
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
 func transportationMode(tripSegment: PIOTripSegment)
 ```
@@ -182,8 +190,9 @@ This method is invoked when predict.io suspects that the user has just arrived
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
-func arrivalSuspected(tripSegment: PIOTripSegment) 
+func arrivalSuspected(tripSegment: PIOTripSegment)
 ```
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
@@ -196,23 +205,24 @@ This method is invoked when predict.io detects that the user has just arrived at
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
+ *  UUID: Trip Segment UUID
  */
-func arrived(tripSegment: PIOTripSegment) 
+func arrived(tripSegment: PIOTripSegment)
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```Swift
-/* 
- * This method is invoked when predict.io detects that the user is searching for a 
+/*
+ * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
-func searchingInPerimeter(searchingLocation: CLLocation!) 
+func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 ##### Did update location
 This method is invoked when new location information is received from location services
 ```Swift
-/* 
+/*
  * This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager,
  * as it is not recommended to use multiple location managers in a single app
@@ -223,7 +233,7 @@ func didUpdateLocation(location: CLLocation!)
 
 ## Notifications
 ```Objective-C
-/* 
+/*
  * These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from the userInfo property of NSNotification.
  */

@@ -1,5 +1,5 @@
-###Integrate predict.io lib
-#####Add SDK files to your project: 
+### Integrate predict.io lib
+##### Add SDK files to your project:
 + Select File -> Add Files to "YourApp.xcodeproject"
 + Find and select the folder that contains the SDK (PredictIO.h and libPredictIO.a)
 + Click "Options", if options section is not visible
@@ -7,7 +7,7 @@
 + Set "Added Folders" to "Create groups"
 + Select the target that you want to add the SDK to
 
-#####Verify that libPredictIO.a has been added to the Link Binary With Libraries Build Phase
+##### Verify that libPredictIO.a has been added to the Link Binary With Libraries Build Phase
 * Select your Project in the Project Navigator
 * Select the target you want to enable the SDK for
 * Select the Build Phases tab
