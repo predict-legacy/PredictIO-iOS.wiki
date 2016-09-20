@@ -1,5 +1,5 @@
 ### Importing Objective-C into Swift
-To import a set of Objective-C files in Swift code, we rely on Objective-C bridging header to expose those files to Swift. Bridging header must named in following formate "ProjectName-Bridging-Header.h". Navigate to your project build settings and find the “Swift Compiler – Code Generation” section. Next to “Objective-C Bridging Header” you will need to add the name/path of your header file. We can import Objective-C classes using #import statements. Any class listed in this file will be able to be accessed from your swift classes.
+To import a set of Objective-C files in Swift code, you need an Objective-C bridging header to expose those files to Swift. The bridging header must be named using the following format "ProjectName-Bridging-Header.h". For more details please check the offical [Apple documentation](https://developer.apple.com/library/content/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html).
 
 ### Setting up the SDK
 #### Overview
