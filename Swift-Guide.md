@@ -1,6 +1,3 @@
-### Importing Objective-C into Swift
-To import a set of Objective-C files in Swift code, you need an Objective-C bridging header to expose those files to Swift. The bridging header must be named using the following format "ProjectName-Bridging-Header.h". For more details please check the offical [Apple documentation](https://developer.apple.com/library/content/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html).
-
 ### Setting up the SDK
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
@@ -231,7 +228,7 @@ This method is invoked when new location information is received from location s
 func didUpdateLocation(location: CLLocation!)
 ```
 
-## Notifications
+### Notifications
 ```Objective-C
 /*
  * These notifications are sent out after the equivalent delegate message is called.
