@@ -132,8 +132,8 @@ This method is invoked when predict.io detects that the user is about to depart
  * from his location and is approaching to his vehicle
  * @param tripSegment: PIOTripSegment having "departing" event information
  * @discussion: At this point only the following properties will be populated,
- *   departureLocation: The Location from where the user departed
  *   UUID: Trip Segment UUID
+ *   departureLocation: The Location from where the user departed
  */
 func departing(tripSegment: PIOTripSegment!)
 ```
@@ -144,9 +144,9 @@ This method is invoked when predict.io detects that the user has just departed
  * from his location and have started a new trip
  * @param tripSegment: PIOTripSegment have "departed" event information
  * @discussion: At this point only the following properties will be populated,
+ *   UUID: Trip Segment UUID
  *   departureLocation: The Location from where the user departed
  *   departureTime: Start time of the trip
- *   UUID: Trip Segment UUID
  */
 func departed(tripSegment: PIOTripSegment)
 ```
@@ -166,10 +166,10 @@ This method is invoked when predict.io detects a transportation mode
 /* This method is invoked when predict.io detects a transportation mode
  * @param tripSegment: PIOTripSegment have "transportation Mode" event information
  * @discussion: At this point only the following properties will be populated,
+ *  UUID: Trip Segment UUID
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  transportationMode: Mode of transportation
- *  UUID: Trip Segment UUID
  */
 func transportationMode(tripSegment: PIOTripSegment)
 ```
@@ -182,12 +182,12 @@ This method is invoked when predict.io suspects that the user has just arrived
  * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
  * @param tripSegment: PIOTripSegment have arrivalSuspected event information
  * @discussion: At this point only the following properties will be populated,
+ *  UUID: Trip Segment UUID
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
- *  UUID: Trip Segment UUID
  */
 func arrivalSuspected(tripSegment: PIOTripSegment)
 ```
@@ -197,12 +197,12 @@ This method is invoked when predict.io detects that the user has just arrived at
 /* This method is invoked when predict.io detects that the user has just arrived at destination
  * @param tripSegment: PIOTripSegment have "arrived" event information
  * @discussion: At this point only the following properties will be populated,
+ *  UUID: Trip Segment UUID
  *  departureLocation: The Location from where the user departed
  *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
  *  arrivalTime: Stop time of trip
  *  transportationMode: Mode of transportation
- *  UUID: Trip Segment UUID
  */
 func arrived(tripSegment: PIOTripSegment)
 ```
