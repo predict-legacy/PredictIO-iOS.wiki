@@ -151,10 +151,10 @@ This method is invoked when predict.io detects that the user is about to depart
 ```Objective-C
 /* This method is invoked when predict.io detects that the user is about to depart
  * from his location and is approaching to his vehicle
- * @param tripSegment: PIOTripSegment contains "departing" event information
- * @discussion: At this point only the following properties will be populated,
- *   UUID: Trip Segment UUID
- *   departureLocation: The Location from where the user departed
+ * @param tripSegment: PIOTripSegment contains details about departing event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
  */
 - (void)departing:(PIOTripSegment *)tripSegment;
 ```
@@ -163,11 +163,11 @@ This method is invoked when predict.io detects that the user has just departed
 ```Objective-C
 /* This method is invoked when predict.io detects that the user has just departed
  * from his location and have started a new trip
- * @param tripSegment: PIOTripSegment contains "departed" event information
- * @discussion: At this point only the following properties will be populated,
- *   UUID: Trip Segment UUID
- *   departureLocation: The Location from where the user departed
- *   departureTime: Start time of the trip
+ * @param tripSegment: PIOTripSegment contains details about departure event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Time of departure
  */
 - (void)departed:(PIOTripSegment *)tripSegment;
 ```
@@ -185,11 +185,11 @@ This method is invoked when predict.io is unable to validate the last departure 
 This method is invoked when predict.io detects a transportation mode
 ```Objective-C
 /* This method is invoked when predict.io detects a transportation mode
- * @param tripSegment: PIOTripSegment contains "transportation mode" event information
- * @discussion: At this point only the following properties will be populated,
- *  UUID: Trip Segment UUID
+ * @param tripSegment: PIOTripSegment contains details about user's transportation mode
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
- *  departureTime: Start time of trip
+ *  departureTime: Time of departure
  *  transportationMode: Mode of transportation
  */
 - (void)transportationMode:(PIOTripSegment *)tripSegment;
@@ -201,13 +201,13 @@ This method is invoked when predict.io suspects that the user has just arrived
  * at his location and have ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
  * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
- * @param tripSegment: PIOTripSegment have arrivalSuspected event information
- * @discussion: At this point only the following properties will be populated,
- *  UUID: Trip Segment UUID
+ * @param tripSegment: PIOTripSegment contains details about arrival suspected event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
- *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
- *  arrivalTime: Stop time of trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
  *  transportationMode: Mode of transportation
  */
 - (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
@@ -216,15 +216,16 @@ This method is invoked when predict.io suspects that the user has just arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
 ```Objective-C
 /* This method is invoked when predict.io detects that the user has just arrived at destination
- * @param tripSegment: PIOTripSegment contains arrived event information
- * @discussion: At this point only the following properties will be populated,
- *  UUID: Trip Segment UUID
+ * @param tripSegment: PIOTripSegment contains details about arrival event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
- *  departureTime: Start time of trip
  *  arrivalLocation: The Location where the user arrived and ended the trip
- *  arrivalTime: Stop time of trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
  *  transportationMode: Mode of transportation
  */
+
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 ##### Searching in perimeter
