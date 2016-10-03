@@ -18,6 +18,11 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 ```
 
 ### Setting up the SDK
+#### Import Headers
+To import predict.io in your project using Objective-C:
+```
+#import <PredictIO-iOS/PredictIO.h>
+```
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
 * [Start predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#start-predictio) - Start getting callbacks from predict.io.

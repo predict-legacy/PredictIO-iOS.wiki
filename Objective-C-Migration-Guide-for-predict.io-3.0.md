@@ -2,7 +2,7 @@ predict.io 3.0 is a major release of the previously known ParkTAG SDK, an SDK us
 
 As a major release, following semantic versioning conventions,version 3.0 introduces several changes with its new architecture.
 
-This guide is provided in order to ease the transition for existing applications using ParkTag 2.x to the latest SDK version, as well as explain the new design and structure. 
+This guide is provided in order to ease the transition for existing applications using ParkTag 2.x to the latest SDK version, as well as explain the new design and structure.
 
 ## Overview
 * [Import Headers](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0#import-headers)
@@ -12,7 +12,7 @@ This guide is provided in order to ease the transition for existing applications
 * [Kick Start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0#kick-start-gps)
 * [Implementing the Protocol](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0#implementing-the-protocol)
 * [Delegate Methods](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0#delegate-methods)
- 
+
 ## Import Headers
 We have changed the header file for our SDK to support new features. If you are using the old version of the header file:
 ```Objective-C
@@ -20,11 +20,11 @@ We have changed the header file for our SDK to support new features. If you are 
 ```
 You have to update it to:
 ```Objective-C
-#import "PredictIO.h"
+#import <PredictIO-iOS/PredictIO.h>
 ```
 
 ## Instantiate the SDK
-To initiate the SDK and setting up the delegate you used this so far: 
+To initiate the SDK and setting up the delegate you used this so far:
 ```Objective-C
  Parktag *parktag = [Parktag sharedInstance];
  parktag.delegate = self;
@@ -85,8 +85,8 @@ You have to update it to:
  <PredictIODelegate>
 ```
 
-## Delegate Methods 
-We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment). 
+## Delegate Methods
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function. For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#piotripsegment).
 Below you find the list of changed functions and how to update them.
 ### Vacating Parking
 If you used this so far:
@@ -101,7 +101,7 @@ You have to update it to:
 ### Vacated Parking
 If you used this so far:
 ```Objective-C
-- (void)vacatedParking:(CLLocation *)location 
+- (void)vacatedParking:(CLLocation *)location
              startTime:(NSDate *)startTime;
 ```
 You have to update it to:
@@ -122,8 +122,8 @@ You have to update it to:
 ### Vehicle Parked Suspected
 If you used this so far:
 ```Objective-C
-- (void)vehicleParkedSuspected:(CLLocation *)location 
-                     startTime:(NSDate *)startTime 
+- (void)vehicleParkedSuspected:(CLLocation *)location
+                     startTime:(NSDate *)startTime
                       stopTime:(NSDate *)stopTime;
 ```
 You have to update it to:
@@ -134,8 +134,8 @@ You have to update it to:
 ### Vehicle Parked
 If you used this so far:
 ```Objective-C
-- (void)vehicleParked:(CLLocation *)location 
-            startTime:(NSDate *)startTime 
+- (void)vehicleParked:(CLLocation *)location
+            startTime:(NSDate *)startTime
              stopTime:(NSDate *)stopTime;
 ```
 You have to update it to:
