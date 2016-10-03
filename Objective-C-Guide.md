@@ -123,21 +123,36 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 ```Objective-C
 @interface PIOTripSegment : NSObject
 
+/** Unique ID for a trip segment, e.g. to link departure and arrival events */
+@property (strong, readonly) NSString *UUID;
 /** Location from where the user departed */
 @property (strong, readonly) CLLocation *departureLocation;
-/** Start time of trip */
-@property (strong, readonly) NSDate *departureTime;
 /** Location where the user arrived and ended the trip */
 @property (strong, readonly) CLLocation *arrivalLocation;
-/** Stop time of trip */
+/** Time of departure */
+@property (strong, readonly) NSDate *departureTime;
+/** Time of arrival */
 @property (strong, readonly) NSDate *arrivalTime;
 /** Predicted mode of transportation */
 @property (nonatomic, readonly) TransportationMode transportationMode;
-/** Trip Segment UUID */
-@property (strong, readonly) NSString *UUID;
 
 @end
 ```
+### Transportation Mode
+Transportation mode represents mode of transportation that is predicted by predict.io during the trip
+```Objective-C
+typedef NS_ENUM(int, TransportationMode) {
+    // current transportation mode is Undetermined
+    TransportationModeUndetermined = 0,
+
+    // current transportation mode is Car
+    TransportationModeCar,
+
+    // current transportation mode is other than Car
+    TransportationModeNonCar
+};
+```
+
 ### SDK Functions
 #### Overview
 * [Departing](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departing) - Invoked when the user is about to depart.

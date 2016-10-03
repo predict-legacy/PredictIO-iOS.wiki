@@ -20,6 +20,7 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 #### Using use_frameworks!
 If you are using use_frameworks! in your Pod file, you need to import PredictIO in your Swift file.
 ```
+
 import PredictIO
 ```
 #### Using Bridging Header
@@ -125,18 +126,31 @@ let deviceIdentifier = PredictIO.sharedInstance().deviceIdentifier()
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
 ```Swift
 class PIOTripSegment: NSObject {
+    /**  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events */
+    let UUID: NSString
     /** Location from where the user departed */
     let departureLocation: CLLocation
-    /** Start time of trip */
-    let departureTime: NSDate
     /** Location where the user arrived and ended the trip */
     let arrivalLocation: CLLocation
-    /** Stop time of trip */
+    /** Time of departure */
+    let departureTime: NSDate
+    /** Time of arrival */
     let arrivalTime: NSDate
     /** Predicted mode of transportation */
     let transportationMode: TransportationMode
-    /** Trip Segment UUID */
-    let UUID: NSString
+
+}
+```
+### Transportation Mode
+Transportation mode represents mode of transportation that is predicted by predict.io during the trip
+```Swift-C
+enum TransportationMode: Int {
+    // current transportation mode is Undetermined
+    case Undetermined
+    // current transportation mode is Car
+    case Car
+    // current transportation mode is other than Car
+    case NonCar
 }
 ```
 
