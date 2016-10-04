@@ -1,14 +1,21 @@
 ## Overview
-Sample project represents how predict.io SDK works and also how to use predict.io events. predict.io detects user current condition by using mobile sensors data, that data stays secure on user device. Sample project get events from predict.io library and these events data is persist in local database using CoreData. On top right corner there is a button that handles the start and stop of predict.io SDK.
+Example projects depicts how predict.io SDK works and also how predict.io should be integrated in your App. These example Apps list all events received from the predict.io SDK, this Apps can be used to test and verify the SDK performance and accuracy.
 
 ## User interface
-Sample app have two tabs named delegate and notifications. In delegate tab events data is received using delegate and in notification tab using notifications. When ever you click on SDK event app go to the detail of that event and show location of that event on map. In table view cell name and time of event is shown when that event happened.
+The Sample app should have two tabs named delegate and notifications. In delegate tab the event data is received using delegate (one should implement PredictIO protocol in order to do so, for most of the cases this would be optimal way of to receive the events from the SDK. However, in notification tab the event data is received via notifications which are broadcasted by the SDK, this offer flexibility in integration. 
+
+If you click on any SDK event app go to the detail of that event and show location of that event on map. In table view cell name and time of event is shown when that event happened.
 
 ## Running and Testing
-When you open your app for the first time button on the top right of the screen is showing text "start". press that button and you will be authenticated from predict.io server. When you authenticated from predict.io server you can start testing sample app. Sample app testing can be done in following way
-* Using Simulator
-* Using device
+On your first launch of the Example App you will see an empty table view, on top-right corner there should be a button labeled 'Start', press this button to activate the SDK. The SDK will verify your API key and then will start gather data to give your precise results with minimum battery usage. 
+
+There are two possibilities to test the predict.io Example Apps
+
+* Using iOS Simulator
+* Using iOS device
 ### Using Simulator
-When you start sample app on Simulator go to the menu bar click Debug -> Location -> Freeway Drive by doing this you are simulated to move in a free way and you will get the departure event. if you want to get the arrival event go to menu bar click Debug -> Location -> Apple, since now you are at stationary position predict.io detect your condition and send arrived call back.
+When you run Example App on the Simulator, go to the menu bar. Select Debug > Location > Freeway Drive. By doing this you can simulate real time GPS data that is recieved when user in driving some vehicle on a high way, you should see the departure event on the App in a minute or so. If you want to get the arrival event go to menu bar click Debug > Location > Apple, you should get arrival event in a minute or so after predict.io validates your trip i.e. distance travelled and duration.
 ### Using Device
-On device just start predict.io from top right corner and when you start trip predict.io gets the event and show them on table view. If you want to see the more info about the event click on the event you will see the location of event.
+Start the Example App on your iPhone, put it in your pocket or place at the dash board. Get to your vehicle and start driving, you should get the departure event on the App in few minutes. Just drive around and then park your vehicle. After predict.io validates your trip i.e. distance travelled and duration, it will send you arrival event.
+
+*Before you build and run the Example projects, make sure you set your API key in PredictIOService class.*

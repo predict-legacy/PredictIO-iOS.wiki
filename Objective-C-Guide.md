@@ -1,18 +1,18 @@
 ### Prerequisite
 You need to enable background location updates for your App in order to receive location updates even when the application is in background. All you have to do is to add "App registers for location updates" under the "Required background modes" you can either use Xcode to add required background modes or edit plist file in a text editor and add following code.
-```
+```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>location</string>
 </array>
 ```
-For iOS 8.0 or later, you need to add following key to your info.plist file i.e NSLocationAlwaysUsageDescription. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
-```
+For iOS 8.0 or later, you need to add NSLocationAlwaysUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+```xml
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Data stays secure on your phone. GPS help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
-For iOS 10.0 or later, you need to add following key to your info.plist file i.e NSMotionUsageDescription. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
-```
+For iOS 10.0 or later, you need to add NSMotionUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+```xml
 <key>NSMotionUsageDescription</key>
 <string>Data stays secure on your phone. Motion activity help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
@@ -20,7 +20,7 @@ For iOS 10.0 or later, you need to add following key to your info.plist file i.e
 ### Setting up the SDK
 #### Import Headers
 To import predict.io in your project using Objective-C:
-```
+```objective-c
 #import <PredictIO-iOS/PredictIO.h>
 ```
 #### Overview
@@ -196,8 +196,8 @@ This method is invoked when predict.io is unable to validate the last departure 
 ```Objective-C
 /*
  * This method is invoked when predict.io is unable to validate the last departure event.
- * This can be due to invalid data received from sensors or the trip amplitude.
- * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
+ * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the 
+ * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
  */
 - (void)departureCanceled;
 ```
@@ -245,7 +245,6 @@ This method is invoked when predict.io detects that the user has just arrived at
  *  arrivalTime: Time of arrival
  *  transportationMode: Mode of transportation
  */
-
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
 ##### Searching in perimeter
@@ -254,7 +253,8 @@ This method is invoked when predict.io detects that the user is searching for a 
 /*
  * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
- * @param location: Location where predict.io identifies that user is searching for a parking space
+ * @param location: Location where predict.io identifies that user is searching for 
+ * a parking space
  */
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
 ```
@@ -273,7 +273,8 @@ This method is invoked when new location information is received from location s
 ```Objective-C
 /*
  * These notifications are sent out after the equivalent delegate message is called.
- * The params of delegate message are sent as a dictionary and can be fetched from the userInfo property of NSNotification.
+ * The params of delegate message are sent as a dictionary and can be fetched from 
+ * the userInfo property of NSNotification.
  */
 NSString *const PIODepartingNotification;
 NSString *const PIODepartedNotification;
