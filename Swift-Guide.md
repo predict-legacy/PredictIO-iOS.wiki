@@ -268,17 +268,17 @@ func didUpdateLocation(location: CLLocation!)
 ```
 
 ### Notifications
-```Objective-C
+```Swift
 /*
  * These notifications are sent out after the equivalent delegate message is called.
- * The params of delegate message are sent as a dictionary and can be fetched from 
+ * The params of delegate message are sent as a dictionary and can be fetched from
  * the userInfo property of NSNotification.
  */
-NSString *const PIODepartingNotification;
-NSString *const PIODepartedNotification;
-NSString *const PIODepartureCanceledNotification;
-NSString *const PIOArrivalSuspectedNotification;
-NSString *const PIOArrivedNotification;
-NSString *const PIOSearchingParkingNotification;
-NSString *const PIOTransportationModeNotification;
-```
+ let PIODepartingNotification: String
+ let PIODepartedNotification: String
+ let PIODepartureCanceledNotification: String
+ let PIOArrivalSuspectedNotification: String
+ let PIOArrivedNotification: String
+ let PIOSearchingParkingNotification: String
+ let PIOTransportationModeNotification: String
+ ```
