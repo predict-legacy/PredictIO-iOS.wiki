@@ -6,19 +6,19 @@ You need to enable background location updates for your App in order to receive 
   <string>location</string>
 </array>
 ```
-For iOS 8.0 or later, you need to add NSLocationAlwaysUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+For iOS 8.0 or later, you need to add `NSLocationAlwaysUsageDescription` key to your `Info.plist` file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
 ```xml
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Data stays secure on your phone. GPS help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
-For iOS 10.0 or later, you need to add NSMotionUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `Info.plist file`. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
 ```xml
 <key>NSMotionUsageDescription</key>
 <string>Data stays secure on your phone. Motion activity help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
 ### Importing PredictIO
 #### Using use_frameworks!
-If you are using use_frameworks! in your Pod file, you need to import PredictIO in your Swift file.
+If you are using `use_frameworks!` in your Pod file, you need to import PredictIO in your Swift file.
 ```swift
 import PredictIO
 ```
