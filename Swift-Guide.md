@@ -19,7 +19,7 @@ For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `I
 ### Importing PredictIO
 #### Using use_frameworks!
 If you are using `use_frameworks!` in your Pod file, you need to import PredictIO in your Swift file.
-```swift
+```Swift
 import PredictIO
 ```
 #### Using Bridging Header
@@ -33,6 +33,9 @@ Since predict.io SDK has been developed using Objective-C, to import Objective-C
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+
+#### Event Callbacks Flow Diagram
+![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
 
 #### Details
 ##### Instantiate Predict.io

@@ -31,6 +31,9 @@ To import predict.io in your project using Objective-C:
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
+#### Event Callbacks Flow Diagram
+![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
+
 #### Details
 ##### Instantiate predict.io
 Here we instantiate predict.io, set the API key and its delegate.
@@ -196,7 +199,7 @@ This method is invoked when predict.io is unable to validate the last departure 
 ```Objective-C
 /*
  * This method is invoked when predict.io is unable to validate the last departure event.
- * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the 
+ * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the
  * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
  */
 - (void)departureCanceled;
@@ -253,7 +256,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 /*
  * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
- * @param location: Location where predict.io identifies that user is searching for 
+ * @param location: Location where predict.io identifies that user is searching for
  * a parking space
  */
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
@@ -273,7 +276,7 @@ This method is invoked when new location information is received from location s
 ```Objective-C
 /*
  * These notifications are sent out after the equivalent delegate message is called.
- * The params of delegate message are sent as a dictionary and can be fetched from 
+ * The params of delegate message are sent as a dictionary and can be fetched from
  * the userInfo property of NSNotification.
  */
 NSString *const PIODepartingNotification;
