@@ -34,9 +34,6 @@ Since predict.io SDK has been developed using Objective-C, to import Objective-C
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
-#### Event Callbacks Flow Diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
-
 #### Details
 ##### Instantiate Predict.io
 Here we instantiate Predict.io, set the API key and its delegate.
@@ -165,6 +162,9 @@ enum TransportationMode: Int {
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrived) - Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
+
+#### Event Callbacks Flow Diagram
+![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
 
 ####Details
 ##### Departing

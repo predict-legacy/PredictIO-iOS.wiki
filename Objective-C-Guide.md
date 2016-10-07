@@ -31,9 +31,6 @@ To import predict.io in your project using Objective-C:
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 
-#### Event Callbacks Flow Diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
-
 #### Details
 ##### Instantiate predict.io
 Here we instantiate predict.io, set the API key and its delegate.
@@ -167,6 +164,8 @@ typedef NS_ENUM(int, TransportationMode) {
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
 
+#### Event Callbacks Flow Diagram
+![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
 
 ####Details
 ##### Departing
