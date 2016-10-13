@@ -1,5 +1,4 @@
 ### Permissions
-You need to enable background location updates for your App in order to receive location updates even when the application is in background.
 
 #### Required Background Modes
 
