@@ -1,24 +1,45 @@
-### Prerequisite
-You need to enable background location updates for your App in order to receive location updates even when the application is in background. All you have to do is to add "App registers for location updates" under the "Required background modes" you can either use Xcode to add required background modes or edit plist file in a text editor and add following code.
+### Permissions
+You need to enable background location updates for your App in order to receive location updates even when the application is in background.
+
+#### Required Background Modes
+
+You need to add the **Location Updates** background mode to your app's capabilities; you can either use Xcode's UI or edit the `Info.plist` file.
+
+**In Xcode**
+
+![Enable Location Updates Background Mode in Xcode](images/enable-background-location.png)
+
+**Modify `Info.plist`**
+
 ```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>location</string>
 </array>
 ```
+
+### iOS >8.0
 For iOS 8.0 or later, you need to add `NSLocationAlwaysUsageDescription` key to your `Info.plist` file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+
 ```xml
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Data stays secure on your phone. GPS will help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
+
+### iOS >10.0
+
 For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `Info.plist file`. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+
 ```xml
 <key>NSMotionUsageDescription</key>
 <string>Data stays secure on your phone. Motion activity will help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
+
 ### Importing PredictIO
-#### Using use_frameworks!
+
+#### Using CocoaPods
 If you are using `use_frameworks!` in your Pod file, you need to import PredictIO in your Swift file.
+
 ```Swift
 import PredictIO
 ```
@@ -164,12 +185,12 @@ enum TransportationMode: Int {
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
-![](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
+![Event Callbacks Flow](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
 
-####Details
+#### Details
 ##### Departing
 This method is invoked when predict.io detects that the user is about to depart
-```Swift
+```swift
 /* This method is invoked when predict.io detects that the user is about to depart
  * from his location and is approaching to his vehicle
  * @param tripSegment: PIOTripSegment contains details about departing event
@@ -181,7 +202,7 @@ func departing(tripSegment: PIOTripSegment!)
 ```
 ##### Departed
 This method is invoked when predict.io detects that the user has just departed
-```Swift
+```swift
 /* This method is invoked when predict.io detects that the user has just departed
  * from his location and have started a new trip
  * @param tripSegment: PIOTripSegment contains details about departure event
@@ -194,7 +215,7 @@ func departed(tripSegment: PIOTripSegment)
 ```
 ##### Departure canceled
 This method is invoked when predict.io is unable to validate the last departure event.
-```Swift
+```swift
 /*
  * This method is invoked when predict.io is unable to validate the last departure event.
  * This can be due to invalid data received from sensors or the trip amplitude.
@@ -204,7 +225,7 @@ func departureCanceled()
 ```
 ##### Transportation Mode
 This method is invoked when predict.io detects a transportation mode
-```Swift
+```swift
 /* This method is invoked when predict.io detects transportation mode
  * @param tripSegment: PIOTripSegment contains details about user's transportation mode
  * @discussion: The following properties are populated currently:
@@ -217,7 +238,7 @@ func transportationMode(tripSegment: PIOTripSegment)
 ```
 ##### Arrival suspected
 This method is invoked when predict.io suspects that the user has just arrived
-```Swift
+```swift
 /* This method is invoked when predict.io suspects that the user has just arrived
  * at his location and have ended a trip
  * Most of the time it is followed by a confirmed arrivedAtLocation event
@@ -235,7 +256,7 @@ func arrivalSuspected(tripSegment: PIOTripSegment)
 ```
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
-```Swift
+```swift
 /* This method is invoked when predict.io detects that the user has just arrived at destination
  * @param tripSegment: PIOTripSegment contains details about arrival event
  * @discussion: The following properties are populated currently:
@@ -250,7 +271,7 @@ func arrived(tripSegment: PIOTripSegment)
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
-```Swift
+```swift
 /*
  * This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
@@ -260,7 +281,7 @@ func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 ##### Did update location
 This method is invoked when new location information is received from location services
-```Swift
+```swift
 /*
  * This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager,
@@ -271,7 +292,7 @@ func didUpdateLocation(location: CLLocation!)
 ```
 
 ### Notifications
-```Swift
+```swift
 /*
  * These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from
