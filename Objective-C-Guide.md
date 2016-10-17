@@ -1,17 +1,34 @@
-### Prerequisite
-You need to enable background location updates for your App in order to receive location updates even when the application is in background. All you have to do is to add "App registers for location updates" under the "Required background modes" you can either use Xcode to add required background modes or edit plist file in a text editor and add following code.
+### Permissions
+
+#### Required Background Modes
+
+You need to add the **Location Updates** background mode to your app's capabilities; you can either use Xcode's UI or edit the `Info.plist` file.
+
+**In Xcode**
+
+![Enable Location Updates Background Mode in Xcode](images/enable-background-location.png)
+
+**Modify `Info.plist`**
+
 ```xml
 <key>UIBackgroundModes</key>
 <array>
   <string>location</string>
 </array>
 ```
-For iOS 8.0 or later, you need to add NSLocationAlwaysUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+
+### iOS >8.0
+For iOS 8.0 or later, you need to add `NSLocationAlwaysUsageDescription` key to your `Info.plist` file. This key should contain a text string, this text will be displayed when iOS displays Locations services permission's alert in your app.
+
 ```xml
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Data stays secure on your phone. GPS will help us to detect arrivals and departures. Data will be posted anonymously.</string>
 ```
-For iOS 10.0 or later, you need to add NSMotionUsageDescription key to your info.plist file. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+
+### iOS >10.0
+
+For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `Info.plist file`. This key should contain a text string, this text will be displayed when iOS displays device’s Motion & Fitness permission's alert in your app.
+
 ```xml
 <key>NSMotionUsageDescription</key>
 <string>Data stays secure on your phone. Motion activity will help us to detect arrivals and departures. Data will be posted anonymously.</string>
