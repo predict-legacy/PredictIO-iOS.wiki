@@ -1,7 +1,7 @@
-This guide helps you upgrade your app across versions. It lists updates and the steps you should take to prepare your app for a migration or new version.
+This guide helps you upgrade your app across versions. It lists updates and the steps you should take to prepare your app for a migration.
 
 ### Upgrading from v3.0.1 to v3.0.2
-Below you find the changed function and how to update them.
+Below you will find the changed Protocol and how to update them.
 
 #### Listener Methods
 ##### Vacated Parking Canceled
