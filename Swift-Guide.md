@@ -54,6 +54,7 @@ Since predict.io SDK has been developed using Objective-C, to import Objective-C
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 #### Details
 ##### Instantiate Predict.io
@@ -153,6 +154,19 @@ func setCustomParameter(key: String, value: String)
 ###### Sample code
 ```Swift
 PredictIO.sharedInstance().setCustomParameter(key: "push_id", value: "ABC123")
+```
+##### Webhook URL
+Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+```Swift
+/*
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+ */
+func setWebhookURL(url: String)
+```
+###### Sample code
+```Swift
+PredictIO.sharedInstance().setWebhookURL(url: "https://www.google.com/")
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
