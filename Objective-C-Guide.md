@@ -48,6 +48,7 @@ To import predict.io in your project using Objective-C:
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 #### Details
 ##### Instantiate predict.io
@@ -147,6 +148,19 @@ Set custom parameters which can then be sent to a user defined webhook url.
 ###### Sample code
 ```Objective-C
 [[PredictIO sharedInstance] setCustomParameter:@"push_id" andValue:@"ABC123"];
+```
+##### Webhook URL
+Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+```Objective-C
+/*
+ * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
+ * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+ */
+- (void)setWebhookURL:(NSString *)url;
+```
+###### Sample code
+```Objective-C
+[[PredictIO sharedInstance] setWebhookURL:@"https://www.google.com/"];
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
