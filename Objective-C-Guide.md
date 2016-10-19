@@ -47,6 +47,7 @@ To import predict.io in your project using Objective-C:
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
 
 #### Details
 ##### Instantiate predict.io
@@ -134,6 +135,18 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 ###### Sample code
 ```Objective-C
 NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
+```
+##### Custom Parameters
+Set custom parameters which can then be sent to a user defined webhook url.
+```Objective-C
+/*
+ * Set custom parameters which can then be sent to a user defined webhook url
+ */
+- (void)setCustomParameter:(NSString *)key andValue:(NSString *)value;
+```
+###### Sample code
+```Objective-C
+[[PredictIO sharedInstance] setCustomParameter:@"push_id" andValue:@"ABC123"];
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
