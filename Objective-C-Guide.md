@@ -36,9 +36,15 @@ For iOS 10.0 or later, you need to add `NSMotionUsageDescription` key to your `I
 
 ### Setting up the SDK
 #### Import Headers
-To import predict.io in your project using Objective-C:
+##### Using CocoaPods
+To import predict.io in your Objective-C project using CocoaPods:
 ```objective-c
 #import <PredictIO-iOS/PredictIO.h>
+```
+##### Not Using CocoaPods
+To import predict.io in Objective-C project if not using CocoaPods:
+```objective-c
+#import "PredictIO.h"
 ```
 #### Overview
 * [Instantiate predict.io](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#instantiate-predictio) - Instantiate predict.io and setup the delegate.
