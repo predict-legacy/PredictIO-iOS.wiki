@@ -14,6 +14,8 @@
 
 ###### [Swift Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)
 
+###### [Upgrade Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Upgrade-Guide)
+
 ###### [Objective C Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Migration-Guide-for-predict.io-3.0)
 
 ###### [Swift Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0)
