@@ -147,7 +147,7 @@ Set custom parameters which can then be sent to a user defined webhook url.
 ```
 ###### Sample code
 ```Objective-C
-[[PredictIO sharedInstance] setCustomParameter:@"push_id" andValue:@"ABC123"];
+[[PredictIO sharedInstance] setCustomParameter:@"device_token" andValue:@"ABC123"];
 ```
 ##### Webhook URL
 Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
@@ -160,7 +160,7 @@ Set a webhook url where all the detected events can then be forwarded along with
 ```
 ###### Sample code
 ```Objective-C
-[[PredictIO sharedInstance] setWebhookURL:@"https://www.google.com/"];
+[[PredictIO sharedInstance] setWebhookURL:@"https://www.example.com/send_notification"];
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.

@@ -153,7 +153,7 @@ func setCustomParameter(key: String, value: String)
 ```
 ###### Sample code
 ```Swift
-PredictIO.sharedInstance().setCustomParameter(key: "push_id", value: "ABC123")
+PredictIO.sharedInstance().setCustomParameter(key: "device_token", value: "ABC123")
 ```
 ##### Webhook URL
 Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
@@ -166,7 +166,7 @@ func setWebhookURL(url: String)
 ```
 ###### Sample code
 ```Swift
-PredictIO.sharedInstance().setWebhookURL(url: "https://www.google.com/")
+PredictIO.sharedInstance().setWebhookURL(url: "https://www.example.com/send_notification")
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
