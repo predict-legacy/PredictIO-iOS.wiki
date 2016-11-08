@@ -53,8 +53,8 @@ Since predict.io SDK has been developed using Objective-C, to import Objective-C
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
-* [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook url.
-* [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#webhook-url) - Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+* [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook URL.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#webhook-url) - Set a webhook URL where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 #### Details
 ##### Instantiate Predict.io
@@ -139,35 +139,35 @@ An alphanumeric string that uniquely identifies a device to predict.io.
  */
 func deviceIdentifier() -> String
 ```
-###### Sample code
+###### Sample Code
 ```Swift
 let deviceIdentifier = PredictIO.sharedInstance().deviceIdentifier()
 ```
 ##### Custom Parameters
-Set custom parameters which can then be sent to a user defined webhook url.
+Set custom parameters which can be sent to an app defined webhook URL.
 ```Swift
 /*
- * Set custom parameters which can then be sent to a user defined webhook url
- * @param key:   Key to identify a custom parameter value
+ * Set custom parameters which can be sent to an app defined webhook URL
+ * @param key: Key to identify a custom parameter value
  * @param value: Custom parameter value
  */
 func setCustomParameter(key: String, value: String)
 ```
-###### Sample code
+###### Sample Code
 ```Swift
 PredictIO.sharedInstance().setCustomParameter(key: "device_token", value: "ABC123")
 ```
 ##### Webhook URL
-Set a webhook url where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+Set a webhook URL where all detected events are forwarded to, along with the custom parameters. Please note that this webhook does not support any additional authentication. So any additional validation of legitimate requests must take place at developer end.
 ```Swift
 /*
- * Set a webhook url where all the detected events can then be forwarded along with the custom parameters.
- * This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
- * @param url: The webhook url
+ * Set a webhook URL where all detected events are forwarded to, along with the custom parameters.
+ * This webhook does not support additional authentication. So any additional validation of legitimate requests must take place.
+ * @param url: The webhook URL
  */
 func setWebhookURL(url: String)
 ```
-###### Sample code
+###### Sample Code
 ```Swift
 PredictIO.sharedInstance().setWebhookURL(url: "https://www.example.com/send_notification")
 ```
@@ -336,18 +336,18 @@ func didUpdateLocation(location: CLLocation!)
  let PIOTransportationModeNotification: String
 ```
 ## Remote Notifications Using predict.io
-predict.io sdk also provides a mechanism which can be used to send remote notifications to the users' devices when a departure or arrival event is detected. To make this happen, the sdk provides the following two methods,
+predict.io's SDK also provides a mechanism which can be used to send remote notifications to the user's device when a departure or arrival event is detected. To trigger these notifications the SDK provides the following two methods,
 
 ```Swift
 func setCustomParameter(key: String, andValue value: String)
 func setWebhookURL(url: String)
 ```
-To send a remote notification to an iOS device, the device token of that device is needed. Once the device token is fetched by using the appropriate iOS APIs, it needs to be sent to predict.io servers. To do this, use setCustomParameter method. The key should be  **'device_token'** and the value should be the actual device token.
+To send a remote notification to an iOS device, the device token of that device is needed. Once the device token is fetched by using the appropriate iOS API, it needs to be sent to predict.io's servers. To do this, use the setCustomParameter method. The key should be  **'device_token'** and the value should be the actual device token.
 ```Swift
 PredictIO.sharedInstance().setCustomParameter("device_token", andValue: "ABC123")
 ```
-The second important part in successfully delivering a remote notification is the server which actually originates the remote notification. In technical terms, this server is called the provider. Whenever a departure or arrival event is detected, predict.io sdk can communicate with the provider using a HTTP callback which should be implemented by the provider. The provider HTTP callback url can be set using the method setWebhookURL.
+In order to deliver successfully a remote notification, please notice that the server will actually originate the remote notification. In technical terms, this server is called the provider. Whenever a departure or arrival event is detected, predict.io's SDK can communicate with the provider using a HTTP callback which should be implemented by the provider. The provider HTTP callback URL can be set using the method setWebhookURL.
 ```Swift
 PredictIO.sharedInstance().setWebhookURL(url: "https://api.example.com/send_notification")
 ```
-So as soon as the departure or arrival event is detected, the predict.io sdk would send the appropriate event to the webhook url along with the device token and then the provider at the webhook url would be able to send remote notification to that specific device about that event.
+As soon as the departure or arrival event is detected, the predict.io SDK would send the appropriate event to the webhook URL along with the device token. The provider at the webhook URL will send a remote notification to that specific device based on event detected.

@@ -36,7 +36,7 @@ If you want to get the arrival event go to menu bar click Debug > Location > App
 Start the Example App on your iPhone, put it in your pocket or place at the dashboard. Get to your vehicle and start driving, you should get the departure event on the App in few minutes. Just drive around and then park your vehicle. After predict.io validates your trip i.e. distance travelled and duration, it will send you an arrival event.
 
 ## Remote Notifications for iOS
-Apple doesnot support demo of push notifications with our sample app. To configure your apps and server for remote notifications go through the following available documentation for setting up push notifications,
+Apple does not support demo push notifications with the example app. To configure your app and server for remote notifications work through the following documentation for setting up push notifications.
 * https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1
 * https://www.raywenderlich.com/123862/push-notifications-tutorial
 * https://www.appcoda.com/push-notification-ios/
