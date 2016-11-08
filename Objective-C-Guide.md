@@ -53,6 +53,8 @@ To import predict.io in Objective-C project if not using CocoaPods:
 * [Kick start GPS](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#kick-start-gps) - Manually activate GPS for a short period of time.
 * [Get predict.io status](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#predictio-status) - Check status of predict.io, whether it is active or not.
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
+* [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook URL.
+* [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#webhook-url) - Set a webhook URL where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
 
 #### Details
 ##### Instantiate predict.io
@@ -140,6 +142,34 @@ An alphanumeric string that uniquely identifies a device to predict.io.
 ###### Sample code
 ```Objective-C
 NSString *deviceIdentifier = [[PredictIO sharedInstance] deviceIdentifier];
+```
+##### Custom Parameters
+Set custom parameters which can be sent to an app defined webhook URL.
+```Objective-C
+/*
+ * Set custom parameters which can be sent to an app defined webhook URL
+ * @param key: Key to identify a custom parameter value
+ * @param value: Custom parameter value
+ */
+- (void)setCustomParameter:(NSString *)key andValue:(NSString *)value;
+```
+###### Sample Code
+```Objective-C
+[[PredictIO sharedInstance] setCustomParameter:@"device_token" andValue:@"ABC123"];
+```
+##### Webhook URL
+Set a webhook URL where all detected events are forwarded to, along with the custom parameters. Please note that this webhook does not support any additional authentication. So any additional validation of legitimate requests must take place at developer end.
+```Objective-C
+/*
+ * Set a webhook URL where all detected events are forwarded to, along with the custom parameters.
+ * This webhook does not support additional authentication. So any additional validation of legitimate requests must take place.
+ * @param url: The webhook URL
+ */
+- (void)setWebhookURL:(NSString *)url;
+```
+###### Sample Code
+```Objective-C
+[[PredictIO sharedInstance] setWebhookURL:@"https://www.example.com/send_notification"];
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
@@ -315,3 +345,19 @@ NSString *const PIOArrivedNotification;
 NSString *const PIOSearchingParkingNotification;
 NSString *const PIOTransportationModeNotification;
 ```
+## Remote Notifications Using predict.io
+predict.io's SDK also provides a mechanism which can be used to send remote notifications to the user's devices when a departure or arrival event is detected. To trigger these notifications the SDK provides the following two methods,
+
+```Objective-C
+- (void)setCustomParameter:(NSString )key andValue:(NSString )value;
+- (void)setWebhookURL:(NSString *)url;
+```
+To send a remote notification to an iOS device, the device token of the device is needed. Once the device token is fetched by using the appropriate iOS API, it needs to be sent to predict.io's servers. To do this, use the setCustomParameter method. The key should be  **'device_token'** and the value should be the actual device token.
+```Objective-C
+[[PredictIO sharedInstance] setCustomParameter:@"device_token" andValue:@"ABC123"];
+```
+In order to deliver successfully a remote notification, please notice that the server will actually originate the remote notification. In technical terms, this server is called the provider. Whenever a departure or arrival event is detected, predict.io's SDK can communicate with the provider using a HTTP callback which should be implemented by the provider. The provider HTTP callback URL can be set using the method setWebhookURL.
+```Objective-C
+[[PredictIO sharedInstance] setWebhookURL:@"https://api.example.com/send_notification"];
+```
+As soon as the departure or arrival event is detected, the predict.io SDK sends the appropriate event to the webhook URL along with the device token. The provider at the webhook URL will send a remote notification to that specific device based on the event detected.
