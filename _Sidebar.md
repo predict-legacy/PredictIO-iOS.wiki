@@ -20,4 +20,6 @@
 
 ###### [Swift Migration Guide for predict.io 3.0](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0)
 
+###### [Using Webhooks](https://github.com/predict-io/PredictIO-iOS/wiki/Using-Webhooks)
+
 ###### [FAQs](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs)
