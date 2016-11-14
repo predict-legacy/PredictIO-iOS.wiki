@@ -13,7 +13,7 @@ By not only relying on your mobile app to handle these events you can leverage t
 
 Additionally, even less sensitive information has to reside on the customer's device allowing for a more tailored customer experience whilst utilising the security of your backend API.
 
-![webhooks-overview](using-webhooks.png)
+![webhooks-overview](images/using-webhooks.png)
 
 > Diagram explaining how webhooks can be used.
 
