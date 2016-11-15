@@ -245,9 +245,9 @@ class PIOZone: NSObject {
 }
 ```
 PIOZone is a data object which contains information about particular zone.
-* ** Center: ** The center point (latitude, longitude) of zone.
-* ** Radius: ** The radius of a  zone which at the moment is always 100m.
-* ** ZoneType: ** Zone type could be other, home, work.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a  zone which at the moment is always 100m.
+* **`ZoneType:`** Zone type could be other, home, work.
 
 #### Zone Information in PIOTripSegment:
 Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
@@ -265,7 +265,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrived) - Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
-* [Detect Large Distance Travel](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#detect-large-distance-travel) - Invoked when predict.io detects that the user has travelled a large distance.
+* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has travelled a large distance.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
@@ -314,7 +314,7 @@ This method is invoked when predict.io is unable to validate the last departure 
 func canceledDeparture(tripSegment: PIOTripSegment)
 ```
 
-##### ~~Departure Canceled~~ [Deprecated]
+##### ~~Departure Canceled~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io is unable to validate the last departure event.
 ```Swift
 /* This method is invoked when predict.io is unable to validate the last departure event.
@@ -343,7 +343,7 @@ This method is invoked when predict.io detects a transportation mode
  */
 func detectedTransportationMode(tripSegment: PIOTripSegment)
 ```
-##### ~~Transportation Mode~~ [Deprecated]
+##### ~~Transportation Mode~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io detects a transportation mode
 ```Swift
 /* This method is invoked when predict.io detects transportation mode
@@ -374,7 +374,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  */
 func suspectedArrival(tripSegment: PIOTripSegment)
 ```
-##### ~~Arrival suspected~~ [Deprecated]
+##### ~~Arrival suspected~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io suspects that the user has just arrived
 ```Swift
 /* This method is invoked when predict.io suspects that the user has just arrived
@@ -435,12 +435,12 @@ This method is invoked after few minutes of arriving at the destination and dete
 func beingStationaryAfterArrival(tripSegment: PIOTripSegment)
 ```
 ##### Traveled by airplane
-This method is invoked when predict.io detects that the user has traveled by air plane.
+This method is invoked when predict.io detects that the user has traveled by airplane.
 ```Swift
-/* This method is invoked when predict.io detects that the user has traveled by air plane and
+/* This method is invoked when predict.io detects that the user has traveled by airplane and
  * just arrived at destination, this event is independent of usual vehicle trip detection and
  * will not have predecessor departed event
- * @param tripSegment: PIOTripSegment contains details about traveled by air plane event
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event
  * @discussion: The following properties are populated currently
  *  UUID: Unique ID for a trip segment
  *  departureLocation: The Location from where the user started journey
@@ -470,11 +470,11 @@ func didUpdateLocation(location: CLLocation!)
  let PIODepartingNotification: String
  let PIODepartedNotification: String
  let PIOCanceledDepartureNotification: String
- @available(*, deprecated) let PIODepartureCanceledNotification: String
+ @available(*, deprecated) let PIODepartureCanceledNotification: String   //deprecated from 3.2.0
  let PIODetectedTransportationModeNotification: String
- @available(*, deprecated) let PIOTransportationModeNotification: String
+ @available(*, deprecated) let PIOTransportationModeNotification: String  //deprecated from 3.2.0
  let PIOSuspectedArrivalNotification: String
- @available(*, deprecated) let PIOArrivalSuspectedNotification: String
+ @available(*, deprecated) let PIOArrivalSuspectedNotification: String    //deprecated from 3.2.0
  let PIOArrivedNotification: String
  let PIOSearchingParkingNotification: String
  let PIOStationaryAfterArrivalNotification: String;

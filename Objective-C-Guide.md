@@ -186,7 +186,7 @@ Use the following properties to get the home and work zones.
  Clear historic zone data which is used to predict different zones like home or work zones.
 ```Objective-C
 /*
- * Clear historic zone data which is used to predict different zones like home or work zones
+ * Clear historic zone data used to predict different zones like home or work zones
  */
 - (void)clearZoneHistory;
 ```
@@ -251,10 +251,10 @@ typedef NS_ENUM(int, PIOZoneType) {
 ...
 @end
 ```
-PIOZone is a data object which contains information about particular zone.
-* ** Center: ** The center point (latitude, longitude) of zone.
-* ** Radius: ** The radius of a  zone which at the moment is always 100m.
-* ** ZoneType: ** Zone type could be PIOZoneTypeOther, PIOZoneTypeHome, PIOZoneTypeWork.
+PIOZone is a data object that contains information about particular zone.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a zone which at the moment is always 100m.
+* **`ZoneType:`** Zone type could be PIOZoneTypeOther, PIOZoneTypeHome, PIOZoneTypeWork.
 
 #### Zone Information in PIOTripSegment:
 Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
@@ -272,7 +272,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrived) -  Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
 * [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
-* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has travelled a large distance.
+* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
@@ -322,7 +322,7 @@ This method is invoked when predict.io is unable to validate the last departure 
  */
 - (void)canceledDeparture:(PIOTripSegment *)tripSegment;
 ```
-##### ~~Departure Canceled~~ [Deprecated]
+##### ~~Departure Canceled~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io is unable to validate the last departure event.
 ```Objective-C
 /* This method is invoked when predict.io is unable to validate the last departure event.
@@ -352,7 +352,7 @@ This method is invoked when predict.io detects a transportation mode
  */
 - (void)detectedTransportationMode:(PIOTripSegment *)tripSegment;
 ```
-##### ~~Transportation Mode~~ [Deprecated]
+##### ~~Transportation Mode~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io detects a transportation mode
 ```Objective-C
 /* This method is invoked when predict.io detects a transportation mode
@@ -386,7 +386,7 @@ This method is invoked when predict.io suspects that the user has just arrived
  */
 - (void)suspectedArrival:(PIOTripSegment *)tripSegment;
 ```
-##### ~~Arrival Suspected~~ [Deprecated]
+##### ~~Arrival Suspected~~ [Deprecated from 3.2.0]
 This method is invoked when predict.io suspects that the user has just arrived
 ```Objective-C
 /* This method is invoked when predict.io suspects that the user has just arrived
@@ -452,12 +452,12 @@ This method is invoked after few minutes of arriving at the destination and dete
 - (void)beingStationaryAfterArrival:(PIOTripSegment *)tripSegment;
 ```
 ##### Traveled By Airplane
-This method is invoked when predict.io detects that the user has traveled by air plane.
+This method is invoked when predict.io detects that the user has traveled by airplane.
 ```Objective-C
-/* This method is invoked when predict.io detects that the user has traveled by air plane and
+/* This method is invoked when predict.io detects that the user has traveled by airplane and
  * just arrived at destination, this event is independent of usual vehicle trip detection and
  * will not have predecessor departed event
- * @param tripSegment: PIOTripSegment contains details about traveled by air plane event
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event
  * @discussion: The following properties are populated currently
  *  UUID: Unique ID for a trip segment
  *  departureLocation: The Location from where the user started journey
@@ -486,15 +486,15 @@ This method is invoked when new location information is received from location s
 FOUNDATION_EXPORT NSString *const PIODepartingNotification;
 FOUNDATION_EXPORT NSString *const PIODepartedNotification;
 FOUNDATION_EXPORT NSString *const PIOCanceledDepartureNotification;
-FOUNDATION_EXPORT NSString *const PIODepartureCanceledNotification
+FOUNDATION_EXPORT NSString *const PIODepartureCanceledNotification            //deprecated from 3.2.0
 DEPRECATED_MSG_ATTRIBUTE("Use PIOCanceledDepartureNotification");
 FOUNDATION_EXPORT NSString *const PIOSuspectedArrivalNotification;
-FOUNDATION_EXPORT NSString *const PIOArrivalSuspectedNotification
+FOUNDATION_EXPORT NSString *const PIOArrivalSuspectedNotification             //deprecated from 3.2.0
 DEPRECATED_MSG_ATTRIBUTE("Use PIOSuspectedArrivalNotification");
 FOUNDATION_EXPORT NSString *const PIOArrivedNotification;
 FOUNDATION_EXPORT NSString *const PIOSearchingParkingNotification;
 FOUNDATION_EXPORT NSString *const PIODetectedTransportationModeNotification;
-FOUNDATION_EXPORT NSString *const PIOTransportationModeNotification
+FOUNDATION_EXPORT NSString *const PIOTransportationModeNotification           //deprecated from 3.2.0
 DEPRECATED_MSG_ATTRIBUTE("Use PIODetectedTransportationModeNotification");
 FOUNDATION_EXPORT NSString *const PIOBeingStationaryAfterArrivalNotification;
 FOUNDATION_EXPORT NSString *const PIOTraveledByAirplaneNotification;
