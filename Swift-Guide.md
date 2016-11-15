@@ -174,7 +174,7 @@ func setWebhookURL(url: String)
 PredictIO.sharedInstance().setWebhookURL(url: "https://www.example.com/send_notification")
 ```
 ##### Home and Work Zones
-Following are the home and work zone properties declared in PredictIO.
+Use the following properties to get the home and work zones.
 ```Swift
 /* Home zone of the user detected by PredicIO */
 let homeZone: PIOZone
@@ -246,10 +246,10 @@ class PIOZone: NSObject {
 ```
 PIOZone is a data object which contains information about particular zone.
 * ** Center: ** The center point (latitude, longitude) of zone.
-* ** Radius: ** The radius of a  zone which at the moment is always 150m.
+* ** Radius: ** The radius of a  zone which at the moment is always 100m.
 * ** ZoneType: ** Zone type could be other, home, work.
 
-#### Information in PIOTripSegment:
+#### Zone Information in PIOTripSegment:
 Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
 
 ### SDK Functions
@@ -264,7 +264,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [~~Arrival Suspected~~](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrived) - Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
-* [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stationary-after-arrival) - Invoked after three minutes of arriving at the destination and detects if the user is stationary or not.
+* [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
 * [Detect Large Distance Travel](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#detect-large-distance-travel) - Invoked when predict.io detects that the user has travelled a large distance.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
 
@@ -417,7 +417,7 @@ This method is invoked when predict.io detects that the user is searching for a 
 func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
 ##### Stationary after arrival
-This method is invoked after three minutes of arriving at the destination and detects if the user is stationary or not.
+This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
 ```Swift
 /* This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not
  * @param tripSegment: PIOTripSegment contains details about stationary after arrival
