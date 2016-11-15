@@ -116,7 +116,7 @@ If you used this so far:
 ```
 You have to update it to:
 ```Objective-C
-- (void)departureCanceled;
+- (void)canceledDeparture:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vehicle Parked Suspected
@@ -128,7 +128,7 @@ If you used this so far:
 ```
 You have to update it to:
 ```Objective-C
-- (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
+- (void)suspectedArrival:(PIOTripSegment *)tripSegment;
 ```
 
 ### Vehicle Parked
@@ -156,6 +156,6 @@ You have to update it to:
 ### Transportation Mode
 To use the transportation mode, you have to add this:
 ```Objective-C
-- (void)transportationMode:(PIOTripSegment *)tripSegment;
+- (void)detectedTransportationMode:(PIOTripSegment *)tripSegment;
 ```
 _For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide)._
