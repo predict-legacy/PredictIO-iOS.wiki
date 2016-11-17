@@ -55,6 +55,8 @@ Since predict.io SDK has been developed using Objective-C, to import Objective-C
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook URL.
 * [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#webhook-url) - Set a webhook URL where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+* [Home and work zones](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#home-and-work-zones) - Get home and work zones detected by predict.io
+* [Clear zones history](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#clear-zones-history) - Clear historic zone data which is used to predict different zones like home or work zones
 
 #### Details
 ##### Instantiate Predict.io
@@ -161,7 +163,7 @@ PredictIO.sharedInstance().setCustomParameter(key: "device_token", value: "ABC12
 Set a webhook URL where all detected events are forwarded to, along with the custom parameters. Please note that this webhook does not support any additional authentication. So any additional validation of legitimate requests must take place at developer end.
 ```Swift
 /*
- * Set a webhook URL where all detected events are forwarded to, along with the custom parameters.
+  Set a webhook URL where all detected events are forwarded to, along with the custom parameters.
  * This webhook does not support additional authentication. So any additional validation of legitimate requests must take place.
  * @param url: The webhook URL
  */
@@ -170,6 +172,27 @@ func setWebhookURL(url: String)
 ###### Sample Code
 ```Swift
 PredictIO.sharedInstance().setWebhookURL(url: "https://www.example.com/send_notification")
+```
+##### Home and Work Zones
+Use the following properties to get the home and work zones.
+```Swift
+/* Home zone of the user detected by PredicIO */
+let homeZone: PIOZone
+
+/* Work zone of the user detected by PredicIO */
+let workZone: PIOZone
+```
+##### Clear Zone History
+ Clear historic zone data which is used to predict different zones like home or work zones.
+```Swift
+/*
+ * Clear historic zone data which is used to predict different zones like home or work zones
+ */
+func clearZoneHistory()
+```
+###### Sample Code
+```Swift
+PredictIO.sharedInstance().clearZoneHistory()
 ```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
@@ -187,6 +210,10 @@ class PIOTripSegment: NSObject {
     let arrivalTime: NSDate
     /** Predicted mode of transportation */
     let transportationMode: TransportationMode
+    /** Departure Zone */
+    let departureZone: PIOZone
+    /** Arrival Zone */
+    let arrivalZone: PIOZone
 }
 ```
 ### Transportation Mode
@@ -201,16 +228,44 @@ enum TransportationMode: Int {
     case NonCar
 }
 ```
+### Home & Work Zones
+predict.io predicts user home and work zones after some days/trips of tracker activation.
+##### PIOZone
+```Swift
+enum PIOZoneType : Int {
+    case other = 0
+    case home
+    case work
+}
+
+class PIOZone: NSObject {
+    let zoneType: PIOZoneType
+    let radius: CLLocationDistance
+    let center: CLLocationCoordinate2D
+}
+```
+PIOZone is a data object which contains information about particular zone.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a  zone which at the moment is always 100m.
+* **`ZoneType:`** Zone type could be other, home, work.
+
+#### Zone Information in PIOTripSegment:
+Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
 
 ### SDK Functions
 #### Overview
 * [Departing](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#departing) - Invoked when the user is about to depart.
 * [Departed](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#departed) - Invoked when the user has just departed.
-* [Departure Canceled](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#transportation-mode) - Invoked when transportation mode is detected.
-* [Arrival Suspected](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Canceled Departure](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#canceled-departure) - Invoked when the last departure event is unable to validate.
+* [~~Departure Canceled~~](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Detected Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#detected-transportation-mode) - Invoked when transportation mode is detected.
+* [~~Transportation Mode~~](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#transportation-mode) - Invoked when transportation mode is detected.
+* [Suspected Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#suspected-arrival) - Invoked when predict.io suspects that the user has just arrived.
+* [~~Arrival Suspected~~](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#arrived) - Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has travelled a large distance.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
@@ -219,7 +274,7 @@ enum TransportationMode: Int {
 #### Details
 ##### Departing
 This method is invoked when predict.io detects that the user is about to depart
-```swift
+```Swift
 /* This method is invoked when predict.io detects that the user is about to depart
  * from his location and is approaching to his vehicle
  * @param tripSegment: PIOTripSegment contains details about departing event
@@ -242,25 +297,55 @@ This method is invoked when predict.io detects that the user has just departed
  */
 func departed(tripSegment: PIOTripSegment)
 ```
-##### Departure canceled
+##### Canceled Departure
 This method is invoked when predict.io is unable to validate the last departure event.
-```swift
-/*
- * This method is invoked when predict.io is unable to validate the last departure event.
- * This can be due to invalid data received from sensors or the trip amplitude.
- * i.e. If the trip takes less than 2 minutes(120 seconds) or the distance travelled is less than 1km
+```Swift
+/* This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the
+ * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
+ * @param tripSegment: PIOTripSegment contains details about canceled departure event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Time of departure
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ */
+func canceledDeparture(tripSegment: PIOTripSegment)
+```
+
+##### ~~Departure Canceled~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io is unable to validate the last departure event.
+```Swift
+/* This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the
+ * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
  * @param tripSegment: PIOTripSegment contains details about departure canceled event
  * @discussion: The following properties are populated currently:
  *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
  *  departureTime: Time of departure
  *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
  */
 func departureCanceled(tripSegment: PIOTripSegment)
 ```
-##### Transportation Mode
+##### Detected Transportation Mode
 This method is invoked when predict.io detects a transportation mode
-```swift
+```Swift
+/* This method is invoked when predict.io detects transportation mode
+ * @param tripSegment: PIOTripSegment contains details about user's transportation mode
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Time of departure
+ *  transportationMode: Mode of transportation
+ */
+func detectedTransportationMode(tripSegment: PIOTripSegment)
+```
+##### ~~Transportation Mode~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io detects a transportation mode
+```Swift
 /* This method is invoked when predict.io detects transportation mode
  * @param tripSegment: PIOTripSegment contains details about user's transportation mode
  * @discussion: The following properties are populated currently:
@@ -271,13 +356,31 @@ This method is invoked when predict.io detects a transportation mode
  */
 func transportationMode(tripSegment: PIOTripSegment)
 ```
-##### Arrival suspected
+##### Suspected Arrival
 This method is invoked when predict.io suspects that the user has just arrived
-```swift
+```Swift
 /* This method is invoked when predict.io suspects that the user has just arrived
  * at his location and have ended a trip
- * Most of the time it is followed by a confirmed arrivedAtLocation event
- * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
+ * Most of the time it is followed by a confirmed Arrived event
+ * If you need only confirmed arrival events, use Arrived method (below) instead
+ * @param tripSegment: PIOTripSegment contains details about suspected arrival event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ *  transportationMode: Mode of transportation
+ */
+func suspectedArrival(tripSegment: PIOTripSegment)
+```
+##### ~~Arrival suspected~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io suspects that the user has just arrived
+```Swift
+/* This method is invoked when predict.io suspects that the user has just arrived
+ * at his location and have ended a trip
+ * Most of the time it is followed by a confirmed Arrived event
+ * If you need only confirmed arrival events, use Arrived method (below) instead
  * @param tripSegment: PIOTripSegment contains details about arrival suspected event
  * @discussion: The following properties are populated currently:
  *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
@@ -291,7 +394,7 @@ func arrivalSuspected(tripSegment: PIOTripSegment)
 ```
 ##### Arrived
 This method is invoked when predict.io detects that the user has just arrived at destination.
-```swift
+```Swift
 /* This method is invoked when predict.io detects that the user has just arrived at destination
  * @param tripSegment: PIOTripSegment contains details about arrival event
  * @discussion: The following properties are populated currently:
@@ -306,19 +409,51 @@ func arrived(tripSegment: PIOTripSegment)
 ```
 ##### Searching in perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
-```swift
-/*
- * This method is invoked when predict.io detects that the user is searching for a
+```Swift
+/* This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for a parking space
  */
 func searchingInPerimeter(searchingLocation: CLLocation!)
 ```
-##### Did update location
+##### Stationary after arrival
+This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+```Swift
+/* This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not
+ * @param tripSegment: PIOTripSegment contains details about stationary after arrival
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
+ *  stationary: User activity status as stationary or not
+ */
+func beingStationaryAfterArrival(tripSegment: PIOTripSegment)
+```
+##### Traveled by airplane
+This method is invoked when predict.io detects that the user has traveled by airplane.
+```Swift
+/* This method is invoked when predict.io detects that the user has traveled by airplane and
+ * just arrived at destination, this event is independent of usual vehicle trip detection and
+ * will not have predecessor departed event
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event
+ * @discussion: The following properties are populated currently
+ *  UUID: Unique ID for a trip segment
+ *  departureLocation: The Location from where the user started journey
+ *  arrivalLocation: The Location where the user arrived and ended the journey
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ */
+func traveledByAirplane(tripSegment: PIOTripSegment)
+```
+##### Did Update Location
 This method is invoked when new location information is received from location services
-```swift
-/*
- * This is invoked when new location information is received from location services
+```Swift
+/* This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager,
  * as it is not recommended to use multiple location managers in a single app
  * @param location: New location
@@ -327,22 +462,26 @@ func didUpdateLocation(location: CLLocation!)
 ```
 
 ### Notifications
-```swift
-/*
- * These notifications are sent out after the equivalent delegate message is called.
+```Swift
+/* These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from
  * the userInfo property of NSNotification.
  */
  let PIODepartingNotification: String
  let PIODepartedNotification: String
- let PIODepartureCanceledNotification: String
- let PIOArrivalSuspectedNotification: String
+ let PIOCanceledDepartureNotification: String
+ @available(*, deprecated) let PIODepartureCanceledNotification: String   //deprecated from 3.2.0
+ let PIODetectedTransportationModeNotification: String
+ @available(*, deprecated) let PIOTransportationModeNotification: String  //deprecated from 3.2.0
+ let PIOSuspectedArrivalNotification: String
+ @available(*, deprecated) let PIOArrivalSuspectedNotification: String    //deprecated from 3.2.0
  let PIOArrivedNotification: String
  let PIOSearchingParkingNotification: String
- let PIOTransportationModeNotification: String
+ let PIOStationaryAfterArrivalNotification: String;
+ let PIOTraveledByAirplaneNotification: String;
 ```
 ## Remote Notifications Using predict.io
-predict.io's SDK also provides a mechanism which can be used to send remote notifications to the user's device when a departure or arrival event is detected. To trigger these notifications the SDK provides the following two methods,
+predict.io's SDK also provides a mechanism which can be used to send remote notifications to the user's device when a departure or arrival event is detected. To trigger these notifications, the SDK provides the following two methods,
 
 ```Swift
 func setCustomParameter(key: String, andValue value: String)

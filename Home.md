@@ -10,4 +10,4 @@ If you are upgrading from SDK v2.1.2 or lower. Please make sure that you update 
 * [Swift Migration Guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0)
 
 #### Frequently Asked Questions
-Look through the [FAQ](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs) for answers to the most commonly asked questions about PredictIO.
+Look through the [FAQ](https://support.predict.io/) for answers to the most commonly asked questions about PredictIO.

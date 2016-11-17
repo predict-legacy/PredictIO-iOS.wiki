@@ -22,4 +22,4 @@
 
 ###### [Using Webhooks](https://github.com/predict-io/PredictIO-iOS/wiki/Using-Webhooks)
 
-###### [FAQs](https://github.com/predict-io/PredictIO-iOS/wiki/FAQs)
+###### [FAQs](https://support.predict.io/)

@@ -55,6 +55,8 @@ To import predict.io in Objective-C project if not using CocoaPods:
 * [Get the device identifier](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#device-identifier) - An alphanumeric string that uniquely identifies a device to predict.io.
 * [Set Custom Parameters](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#custom-parameters) - Set custom parameters which can then be sent to a user defined webhook URL.
 * [Set Webhook URL](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#webhook-url) - Set a webhook URL where all the detected events can then be forwarded along with the custom parameters. This webhook will not support additional authentication. So any additional validation of legitimate requests must take place.
+* [Home and work zones](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#home-and-work-zones) - Get home and work zones detected by predict.io
+* [Clear zones history](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#clear-zones-history) - Clear historic zone data which is used to predict different zones like home or work zones
 
 #### Details
 ##### Instantiate predict.io
@@ -171,6 +173,27 @@ Set a webhook URL where all detected events are forwarded to, along with the cus
 ```Objective-C
 [[PredictIO sharedInstance] setWebhookURL:@"https://www.example.com/send_notification"];
 ```
+##### Home and Work Zones
+Use the following properties to get the home and work zones.
+```Objective-C
+/* Home zone of the user detected by PredicIO */
+@property (nonatomic, strong) PIOZone *homeZone;
+
+/* Work zone of the user detected by PredicIO */
+@property (nonatomic, strong) PIOZone *workZone;
+```
+##### Clear Zone History
+ Clear historic zone data which is used to predict different zones like home or work zones.
+```Objective-C
+/*
+ * Clear historic zone data used to predict different zones like home or work zones
+ */
+- (void)clearZoneHistory;
+```
+###### Sample Code
+```Objective-C
+[[PredictIO sharedInstance] clearZoneHistory];
+```
 ### PIOTripSegment
 PIOTripSegment represents a trip segment that contains departure location, departure time, arrival location, arrival time and transportation mode for this segment.
 ```Objective-C
@@ -188,6 +211,10 @@ PIOTripSegment represents a trip segment that contains departure location, depar
 @property (strong, readonly) NSDate *arrivalTime;
 /** Predicted mode of transportation */
 @property (nonatomic, readonly) TransportationMode transportationMode;
+/** Departure Zone */
+@property (strong, readonly) PIOZone *departureZone;
+/** Arrival Zone */
+@property (strong, readonly) PIOZone *arrivalZone;
 
 @end
 ```
@@ -206,15 +233,46 @@ typedef NS_ENUM(int, TransportationMode) {
 };
 ```
 
+### Home & Work Zones
+predict.io predicts user home and work zones after some days/trips of tracker activation.
+##### PIOZone
+```Objective-C
+typedef NS_ENUM(int, PIOZoneType) {
+    PIOZoneTypeOther = 0,
+    PIOZoneTypeHome,
+    PIOZoneTypeWork
+};
+
+@interface PIOZone : NSObject
+
+@property (assign, readonly) PIOZoneType zoneType;
+@property (assign, readonly) CLLocationDistance radius;
+@property (assign, readonly) CLLocationCoordinate2D center;
+...
+@end
+```
+PIOZone is a data object that contains information about particular zone.
+* **`Center:`** The center point (latitude, longitude) of zone.
+* **`Radius:`** The radius of a zone which at the moment is always 100m.
+* **`ZoneType:`** Zone type could be PIOZoneTypeOther, PIOZoneTypeHome, PIOZoneTypeWork.
+
+#### Zone Information in PIOTripSegment:
+Departed and arrived event zone information is present in PIOTripSegment object returned in particular event callback. A user is considered to be in a particular zone if event location lies within the radius of that zone.
+
 ### SDK Functions
 #### Overview
 * [Departing](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departing) - Invoked when the user is about to depart.
 * [Departed](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departed) - Invoked when the user has just departed.
-* [Departure Canceled](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
-* [Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#transportation-mode) - Invoked when transportation mode is detected.
-* [Arrival Suspected](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
+* [Canceled Departure](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#canceled-departure) - Invoked when the last departure event is unable to validate.
+* [~~Departure Canceled~~](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#departure-canceled) - Invoked when the last departure event is unable to validate.
+* [Detected Transportation Mode](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#detected-transportation-mode) - Invoked when transportation mode is detected.
+* [~~Transportation Mode~~](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#transportation-mode) - Invoked when transportation mode is detected.
+* [Suspected Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#suspected-arrival) - Invoked when predict.io suspects that the user has just arrived.
+* [~~Arrival Suspected~~](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrival-suspected) - Invoked when predict.io suspects that the user has just arrived.
 * [Arrived](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#arrived) -  Invoked when the user has just arrived at the destination.
 * [Searching In Perimeter](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#searching-in-perimeter) - Invoked when the user is searching for a parking space at a specific location.
+* [Stationary After Arrival](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#stationary-after-arrival) - Invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+* [Traveled By Airplane](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#traveled-by-airplane) - Invoked when predict.io detects that the user has traveled by airplane.
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Objective-C-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
@@ -230,6 +288,7 @@ This method is invoked when predict.io detects that the user is about to depart
  * @discussion: The following properties are populated currently:
  *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
+ *  departureZone: Departure zone
  */
 - (void)departing:(PIOTripSegment *)tripSegment;
 ```
@@ -243,14 +302,30 @@ This method is invoked when predict.io detects that the user has just departed
  *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
  *  departureLocation: The Location from where the user departed
  *  departureTime: Time of departure
+ *  departureZone: Departure zone
  */
 - (void)departed:(PIOTripSegment *)tripSegment;
 ```
-##### Departure canceled
+##### Canceled Departure
 This method is invoked when predict.io is unable to validate the last departure event.
 ```Objective-C
-/*
- * This method is invoked when predict.io is unable to validate the last departure event.
+/* This method is invoked when predict.io is unable to validate the last departure event.
+ * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the
+ * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
+ * @param tripSegment: PIOTripSegment contains details about canceled departure event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Time of departure
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ */
+- (void)canceledDeparture:(PIOTripSegment *)tripSegment;
+```
+##### ~~Departure Canceled~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io is unable to validate the last departure event.
+```Objective-C
+/* This method is invoked when predict.io is unable to validate the last departure event.
  * This can be due to invalid data received from sensors or the trip amplitude, i.e. If the
  * trip takes less than 2 minutes (120 seconds) or the distance travelled is less than 1km
  * @param tripSegment: PIOTripSegment contains details about departure canceled event
@@ -259,10 +334,11 @@ This method is invoked when predict.io is unable to validate the last departure 
  *  departureLocation: The Location from where the user departed
  *  departureTime: Time of departure
  *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
  */
 - (void)departureCanceled:(PIOTripSegment *)tripSegment;
 ```
-##### Transportation Mode
+##### Detected Transportation Mode
 This method is invoked when predict.io detects a transportation mode
 ```Objective-C
 /* This method is invoked when predict.io detects a transportation mode
@@ -272,16 +348,51 @@ This method is invoked when predict.io detects a transportation mode
  *  departureLocation: The Location from where the user departed
  *  departureTime: Time of departure
  *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ */
+- (void)detectedTransportationMode:(PIOTripSegment *)tripSegment;
+```
+##### ~~Transportation Mode~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io detects a transportation mode
+```Objective-C
+/* This method is invoked when predict.io detects a transportation mode
+ * @param tripSegment: PIOTripSegment contains details about user's transportation mode
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  departureTime: Time of departure
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
  */
 - (void)transportationMode:(PIOTripSegment *)tripSegment;
 ```
-##### Arrival suspected
+##### Suspected Arrival
 This method is invoked when predict.io suspects that the user has just arrived
 ```Objective-C
 /* This method is invoked when predict.io suspects that the user has just arrived
  * at his location and have ended a trip
- * Most of the time it is followed by a confirmed arrivedAtLocation event
- * If you need only confirmed arrival events, use arrivedAtLocation method (below) instead
+ * Most of the time it is followed by a confirmed arrived event
+ * If you need only confirmed arrival events, use arrived method (below) instead
+ * @param tripSegment: PIOTripSegment contains details about suspected arrival event
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
+ */
+- (void)suspectedArrival:(PIOTripSegment *)tripSegment;
+```
+##### ~~Arrival Suspected~~ [Deprecated from 3.2.0]
+This method is invoked when predict.io suspects that the user has just arrived
+```Objective-C
+/* This method is invoked when predict.io suspects that the user has just arrived
+ * at his location and have ended a trip
+ * Most of the time it is followed by a confirmed arrived event
+ * If you need only confirmed arrival events, use arrived method (below) instead
  * @param tripSegment: PIOTripSegment contains details about arrival suspected event
  * @discussion: The following properties are populated currently:
  *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
@@ -290,6 +401,8 @@ This method is invoked when predict.io suspects that the user has just arrived
  *  departureTime: Time of departure
  *  arrivalTime: Time of arrival
  *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
  */
 - (void)arrivalSuspected:(PIOTripSegment *)tripSegment;
 ```
@@ -305,25 +418,59 @@ This method is invoked when predict.io detects that the user has just arrived at
  *  departureTime: Time of departure
  *  arrivalTime: Time of arrival
  *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
  */
 - (void)arrived:(PIOTripSegment *)tripSegment;
 ```
-##### Searching in perimeter
+##### Searching In Perimeter
 This method is invoked when predict.io detects that the user is searching for a parking space at a specific location in his/her car.
 ```Objective-C
-/*
- * This method is invoked when predict.io detects that the user is searching for a
+/* This method is invoked when predict.io detects that the user is searching for a
  * parking space around a specific location
  * @param location: Location where predict.io identifies that user is searching for
  * a parking space
  */
 - (void)searchingInPerimeter:(CLLocation *)searchingLocation;
 ```
-##### Did update location
+##### Stationary After Arrival
+This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not.
+```Objective-C
+/* This method is invoked after few minutes of arriving at the destination and detects if the user is stationary or not
+ * @param tripSegment: PIOTripSegment contains details about stationary after arrival
+ * @discussion: The following properties are populated currently:
+ *  UUID: Unique ID for a trip segment, e.g. to link departure and arrival events
+ *  departureLocation: The Location from where the user departed
+ *  arrivalLocation: The Location where the user arrived and ended the trip
+ *  departureTime: Time of departure
+ *  arrivalTime: Time of arrival
+ *  transportationMode: Mode of transportation
+ *  departureZone: Departure zone
+ *  arrivalZone: Arrival Zone
+ *  stationary: User activity status as stationary or not
+ */
+- (void)beingStationaryAfterArrival:(PIOTripSegment *)tripSegment;
+```
+##### Traveled By Airplane
+This method is invoked when predict.io detects that the user has traveled by airplane.
+```Objective-C
+/* This method is invoked when predict.io detects that the user has traveled by airplane and
+ * just arrived at destination, this event is independent of usual vehicle trip detection and
+ * will not have predecessor departed event
+ * @param tripSegment: PIOTripSegment contains details about traveled by airplane event
+ * @discussion: The following properties are populated currently
+ *  UUID: Unique ID for a trip segment
+ *  departureLocation: The Location from where the user started journey
+ *  arrivalLocation: The Location where the user arrived and ended the journey
+ *  departureTime: time of departure
+ *  arrivalTime: time of arrival
+ */
+- (void)traveledByAirplane:(PIOTripSegment *)tripSegment;
+```
+##### Did Update Location
 This method is invoked when new location information is received from location services
 ```Objective-C
-/*
- * This is invoked when new location information is received from location services
+/* This is invoked when new location information is received from location services
  * Implemented this method if you need raw GPS data, instead of creating a new location manager
  * as, it is not recommended to use multiple location managers in a single app
  * @param location: New location
@@ -332,18 +479,25 @@ This method is invoked when new location information is received from location s
 ```
 ## Notifications
 ```Objective-C
-/*
- * These notifications are sent out after the equivalent delegate message is called.
+/* These notifications are sent out after the equivalent delegate message is called.
  * The params of delegate message are sent as a dictionary and can be fetched from
  * the userInfo property of NSNotification.
  */
-NSString *const PIODepartingNotification;
-NSString *const PIODepartedNotification;
-NSString *const PIODepartureCanceledNotification;
-NSString *const PIOArrivalSuspectedNotification;
-NSString *const PIOArrivedNotification;
-NSString *const PIOSearchingParkingNotification;
-NSString *const PIOTransportationModeNotification;
+FOUNDATION_EXPORT NSString *const PIODepartingNotification;
+FOUNDATION_EXPORT NSString *const PIODepartedNotification;
+FOUNDATION_EXPORT NSString *const PIOCanceledDepartureNotification;
+FOUNDATION_EXPORT NSString *const PIODepartureCanceledNotification            //deprecated from 3.2.0
+DEPRECATED_MSG_ATTRIBUTE("Use PIOCanceledDepartureNotification");
+FOUNDATION_EXPORT NSString *const PIOSuspectedArrivalNotification;
+FOUNDATION_EXPORT NSString *const PIOArrivalSuspectedNotification             //deprecated from 3.2.0
+DEPRECATED_MSG_ATTRIBUTE("Use PIOSuspectedArrivalNotification");
+FOUNDATION_EXPORT NSString *const PIOArrivedNotification;
+FOUNDATION_EXPORT NSString *const PIOSearchingParkingNotification;
+FOUNDATION_EXPORT NSString *const PIODetectedTransportationModeNotification;
+FOUNDATION_EXPORT NSString *const PIOTransportationModeNotification           //deprecated from 3.2.0
+DEPRECATED_MSG_ATTRIBUTE("Use PIODetectedTransportationModeNotification");
+FOUNDATION_EXPORT NSString *const PIOBeingStationaryAfterArrivalNotification;
+FOUNDATION_EXPORT NSString *const PIOTraveledByAirplaneNotification;
 ```
 ## Remote Notifications Using predict.io
 predict.io's SDK also provides a mechanism which can be used to send remote notifications to the user's devices when a departure or arrival event is detected. To trigger these notifications the SDK provides the following two methods,

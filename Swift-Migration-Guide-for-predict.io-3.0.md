@@ -13,7 +13,7 @@ This guide is provided in order to ease the transition for existing applications
 * [Delegate Methods](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Migration-Guide-for-predict.io-3.0#delegate-methods)
 
 ## Instantiate the SDK
-To initiate the SDK and setting up the delegate you used this so far: 
+To initiate the SDK and setting up the delegate you used this so far:
 ```Swift
  var parktag: Parktag = Parktag.sharedInstance()
  parktag.delegate = self
@@ -69,8 +69,8 @@ You have to update it to:
 ```Swift
  PredictIODelegate
 ```
-## Delegate Methods 
-We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function, For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment). 
+## Delegate Methods
+We have changed the call back functions of the SDK. Instead of multiple parameters we are now using the new PIOTripSegment object that also includes the transportation mode. Please note that the transportation mode is provided in a separate SDK callback function, For more details on the PIOTripSegment [click here](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#piotripsegment).
 Below you find the list of changed functions and how to update them.
 
 ### Vacating Parking
@@ -98,7 +98,7 @@ if you used this so far:
 ```
 You have to update it to:
 ```Swift
- func departureCanceled()
+ func canceledDeparture()
 ```
 
 ### Vehicle Parked Suspected
@@ -108,7 +108,7 @@ if you used this so far:
 ```
 You have to update it to:
 ```Swift
- func arrivalSuspected(tripSegment: PIOTripSegment!)
+ func suspectedArrival(tripSegment: PIOTripSegment!)
 ```
 
 ### Vehicle Parked
@@ -132,8 +132,8 @@ You have to update it to:
 ```
 
 ### Transportation Mode
-To use the transportation mode, you have to add this: 
+To use the transportation mode, you have to add this:
 ```Swift
- func transportationMode(transportationMode: TransportationMode)
+ func detectedTransportationMode(transportationMode: TransportationMode)
 ```
 _For a complete reference of the API, please check out our [API documentation and usage guide](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide)._
