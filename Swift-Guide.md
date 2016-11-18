@@ -269,7 +269,7 @@ Departed and arrived event zone information is present in PIOTripSegment object 
 * [Did Update Location](https://github.com/predict-io/PredictIO-iOS/wiki/Swift-Guide#did-update-location) - Invoked when new location information is received from location services.
 
 #### Event Callbacks Flow Diagram
-![Event Callbacks Flow](https://www.predict.io/GitHub/PredictIOEventsFlow.png)
+![Event Callbacks Flow](Images/PredictIOEventsFlow.png)
 
 #### Details
 ##### Departing
