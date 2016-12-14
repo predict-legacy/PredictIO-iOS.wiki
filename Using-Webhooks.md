@@ -1,4 +1,4 @@
-Predict.io supports devliering event notifications to your own servers as webhooks. Webhooks allow you to know that an event has happened and gives you the opportunity to perform some additional processing within your own API.
+Predict.io supports delivering event notifications to your own servers as webhooks. Webhooks allow you to know that an event has happened and gives you the opportunity to perform some additional processing within your own API.
 
 ## Why Webhooks?
 
@@ -18,7 +18,7 @@ Additionally, even less sensitive information has to reside on the customer's de
 > Diagram explaining how webhooks can be used.
 
 1. You call `setCustomParameter()` to set any custom data you want to receive, along with the event itself, on *your API*.
-   * This may be data for push notification IDs, cutomer IDs, CSRF-esque tokens, etc.
+   * This may be data for push notification IDs, customer IDs, CSRF-esque tokens, etc.
    * To receive the webhook you must set the receiving URL with the `setWebhookURL()` in the SDK.
 2. The predict.io SDK sends the event to the predict.io API and processes the request.
 3. A webhook is generated and sent to the URL you set within `setWebhookURL()`
