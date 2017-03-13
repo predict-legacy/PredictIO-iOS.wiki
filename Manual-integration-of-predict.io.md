@@ -16,7 +16,7 @@
 _If lib file is not listed, drag and drop them from your Project Navigator to the "Link Binary With Libraries" phase_
 
 ### Frameworks Integration
-Add AdSupport, AVFoundation, CoreBluetooth, CoreLocation, CoreMotion, CoreTelephony and SystemConfiguration frameworks libraries to your Link Binary With Libraries Build Phase
+Add AdSupport, AVFoundation, CoreLocation, CoreMotion, CoreTelephony and SystemConfiguration frameworks libraries to your Link Binary With Libraries Build Phase
 
 1. Select your Project in the Project Navigator
 2. Select the target you want to enable the SDK for
@@ -25,4 +25,4 @@ Add AdSupport, AVFoundation, CoreBluetooth, CoreLocation, CoreMotion, CoreTeleph
 5. Click the + to add a new library
 6. Find AdSupport in the list and add it
 
-_Repeat Steps 5 and 6 again for AVFoundation, CoreBluetooth, CoreLocation, CoreMotion, CoreTelephony and SystemConfiguration Frameworks_
+_Repeat Steps 5 and 6 again for AVFoundation, CoreLocation, CoreMotion, CoreTelephony and SystemConfiguration Frameworks_
