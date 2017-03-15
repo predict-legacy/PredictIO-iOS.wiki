@@ -16,7 +16,7 @@
 _If lib file is not listed, drag and drop them from your Project Navigator to the "Link Binary With Libraries" phase_
 
 ### Frameworks Integration
-Add `AdSupport`, `CoreLocation`, `CoreMotion`, `CoreTelephony` and `SystemConfiguration` frameworks libraries to your Link Binary With Libraries Build Phase
+Add `AdSupport`, `AVFoundation`, `CoreLocation`, `CoreMotion`, `CoreTelephony` and `SystemConfiguration` frameworks libraries to your Link Binary With Libraries Build Phase
 
 1. Select your Project in the Project Navigator
 2. Select the target you want to enable the SDK for
