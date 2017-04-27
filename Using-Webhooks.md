@@ -77,7 +77,7 @@ Full documentation on these events can be found on the [iOS](https://github.com/
     "device": {
       "platform": "iOS",
       "platform_version": "10.0.2",
-      "sdk_version": "i15.24.1"
+      "sdk_version": "i15.24.1",
       "vendor": "Apple",
       "model": "iPhone6,2"
     },
